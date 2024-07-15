@@ -1,0 +1,78 @@
+﻿body {
+    background: url('/images/background-jobportal.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 100%;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent background for better readability */
+}
+
+.nav-tabs .nav-link {
+    border: none;
+    border-radius: 5px;
+    margin-right: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+}
+
+    .nav-tabs .nav-link.active {
+        background-color: #007bff;
+        color: #fff;
+    }
+
+.form-control {
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ced4da;
+    font-size: 14px;
+}
+
+.form-label {
+    display: none; /* Hide the label text */
+}
+
+.btn-primary {
+    border-radius: 10px;
+    padding: 10px;
+    background: linear-gradient(to right, #1e3c72, #2a5298); /* Blue gradient button */
+    border: none;
+    font-size: 16px;
+    color: white;
+}
+
+    .btn-primary:hover {
+        background: #2a5298;
+    }
+
+.text-center a {
+    color: #007bff;
+    text-decoration: underline;
+}
+
+    .text-center a:hover {
+        color: #0056b3;
+        text-decoration: none;
+    }
+
+.text-center p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
