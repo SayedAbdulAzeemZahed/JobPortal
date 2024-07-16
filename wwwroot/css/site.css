@@ -1,4 +1,5 @@
-font-size: 14px;
+html {
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
@@ -21,23 +22,22 @@ html {
 }
 
 body {
-    background: url('/images/background-jobportal.jpg') no-repeat center center fixed;
-    background-size: cover;
-    min-height: 100vh;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
     font-family: Arial, sans-serif;
+    background: url('/images/background-jobportal.jpg') no-repeat center center fixed;
+    background-size: cover;
 }
 
 .card {
     border-radius: 15px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    max-width: 500px; /* Increased max-width for a larger form */
+    max-width: 500px;
     width: 100%;
-    padding: 30px; /* Added padding for a nicer look */
-    background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent background for better readability */
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.9);
 }
 
 .nav-tabs .nav-link {
@@ -62,13 +62,14 @@ body {
 }
 
 .form-label {
-    display: none; /* Hide the label text */
+    display: block;
+    margin-bottom: 5px;
 }
 
 .btn-primary {
     border-radius: 10px;
     padding: 10px;
-    background: linear-gradient(to right, #1e3c72, #2a5298); /* Blue gradient button */
+    background: linear-gradient(to right, #1e3c72, #2a5298);
     border: none;
     font-size: 16px;
     color: white;
@@ -98,3 +99,22 @@ h2 {
     font-weight: bold;
     margin-bottom: 20px;
 }
+
+footer {
+    background-color: #007bff;
+    color: white;
+    padding: 20px 0;
+}
+
+    footer a {
+        color: white;
+        text-decoration: none;
+    }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+    footer .bi {
+        font-size: 1.5rem;
+    }
