@@ -1,4 +1,5 @@
 ﻿using System;
+using Microsoft.AspNetCore.Http;
 
 namespace JobPortal.Models
 {
@@ -11,6 +12,7 @@ namespace JobPortal.Models
         public string? Location { get; set; }
         public DateTime PostedDate { get; set; }
         public DateTime ExpiryDate { get; set; }
-        public string? JobDescriptionPDF { get; set; }
+        public IFormFile JobDescriptionPDF { get; set; }
+        public string? JobDescriptionPDFPath { get; set; } // Add this to store the file path
     }
 }

@@ -10,280 +10,300 @@
 <h2>Apply for @Model.JobTitle</h2>
 
 <form asp-action="Apply" method="post" enctype="multipart/form-data">
-    <div class="tab-content">
-        <!-- Step 1: Personal Information -->
-        <div class="tab-pane active" id="step1">
-            <h3>Personal Information</h3>
-            <div class="form-group">
-                <label asp-for="FirstName" class="control-label"></label>
-                <input asp-for="FirstName" class="form-control" />
-                <span asp-validation-for="FirstName" class="text-danger"></span>
+    <div class="container mt-4">
+        <ul class="nav nav-tabs" id="applicationTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="step1-tab" data-bs-toggle="tab" data-bs-target="#step1" type="button" role="tab" aria-controls="step1" aria-selected="true">Personal Information</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="step2-tab" data-bs-toggle="tab" data-bs-target="#step2" type="button" role="tab" aria-controls="step2" aria-selected="false">Employment</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="step3-tab" data-bs-toggle="tab" data-bs-target="#step3" type="button" role="tab" aria-controls="step3" aria-selected="false">Work Experience and Education</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="step4-tab" data-bs-toggle="tab" data-bs-target="#step4" type="button" role="tab" aria-controls="step4" aria-selected="false">File Upload</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="step5-tab" data-bs-toggle="tab" data-bs-target="#step5" type="button" role="tab" aria-controls="step5" aria-selected="false">Additional Information</button>
+            </li>
+        </ul>
+        <br />
+        <div class="tab-content" id="applicationTabsContent">
+            <!-- Step 1: Personal Information -->
+            <div class="tab-pane fade show active" id="step1" role="tabpanel" aria-labelledby="step1-tab">
+                <div class="mb-3">
+                    <label asp-for="FirstName" class="form-label"></label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Surname" class="form-label"></label>
+                    <input asp-for="Surname" class="form-control" />
+                    <span asp-validation-for="Surname" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="DateOfBirth" class="form-label"></label>
+                    <input asp-for="DateOfBirth" class="form-control" type="date" />
+                    <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Gender" class="form-label"></label>
+                    <select asp-for="Gender" class="form-control">
+                        <option value="">Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <span asp-validation-for="Gender" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="EmailAddress" class="form-label"></label>
+                    <input asp-for="EmailAddress" class="form-control" type="email" />
+                    <span asp-validation-for="EmailAddress" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ReTypeEmailAddress" class="form-label"></label>
+                    <input asp-for="ReTypeEmailAddress" class="form-control" type="email" />
+                    <span asp-validation-for="ReTypeEmailAddress" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CurrentAddress.Street" class="form-label"></label>
+                    <input asp-for="CurrentAddress.Street" class="form-control" />
+                    <span asp-validation-for="CurrentAddress.Street" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CurrentAddress.HouseNumber" class="form-label"></label>
+                    <input asp-for="CurrentAddress.HouseNumber" class="form-control" />
+                    <span asp-validation-for="CurrentAddress.HouseNumber" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CurrentAddress.TownOrCity" class="form-label"></label>
+                    <input asp-for="CurrentAddress.TownOrCity" class="form-control" />
+                    <span asp-validation-for="CurrentAddress.TownOrCity" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CurrentAddress.Country" class="form-label"></label>
+                    <select asp-for="CurrentAddress.Country" class="form-control">
+                        <option value="">Select</option>
+                        <!-- Add other countries -->
+                    </select>
+                    <span asp-validation-for="CurrentAddress.Country" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CurrentAddress.PostalCode" class="form-label"></label>
+                    <input asp-for="CurrentAddress.PostalCode" class="form-control" />
+                    <span asp-validation-for="CurrentAddress.PostalCode" class="text-danger"></span>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next</button>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
             </div>
-            <div class="form-group">
-                <label asp-for="Surname" class="control-label"></label>
-                <input asp-for="Surname" class="form-control" />
-                <span asp-validation-for="Surname" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DateOfBirth" class="control-label"></label>
-                <input asp-for="DateOfBirth" class="form-control" type="date" />
-                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Gender" class="control-label"></label>
-                <select asp-for="Gender" class="form-control">
-                    <option value="">Select an item</option>
-                    <option>Male</option>
-                    <option>Female</option>
-                    <option>Other</option>
-                </select>
-                <span asp-validation-for="Gender" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PhoneNumber" class="control-label"></label>
-                <input asp-for="PhoneNumber" class="form-control" />
-                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="EmailAddress" class="control-label"></label>
-                <input asp-for="EmailAddress" class="form-control" />
-                <span asp-validation-for="EmailAddress" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ReTypeEmailAddress" class="control-label"></label>
-                <input asp-for="ReTypeEmailAddress" class="form-control" />
-                <span asp-validation-for="ReTypeEmailAddress" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="CurrentAddress.Street" class="control-label"></label>
-                <input asp-for="CurrentAddress.Street" class="form-control" />
-                <span asp-validation-for="CurrentAddress.Street" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="CurrentAddress.HouseNumber" class="control-label"></label>
-                <input asp-for="CurrentAddress.HouseNumber" class="form-control" />
-                <span asp-validation-for="CurrentAddress.HouseNumber" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="CurrentAddress.TownOrCity" class="control-label"></label>
-                <input asp-for="CurrentAddress.TownOrCity" class="form-control" />
-                <span asp-validation-for="CurrentAddress.TownOrCity" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="CurrentAddress.Country" class="control-label"></label>
-                <select asp-for="CurrentAddress.Country" class="form-control">
-                    <option value="">Select an item</option>
-                    <!-- Add other countries -->
-                </select>
-                <span asp-validation-for="CurrentAddress.Country" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="CurrentAddress.PostalCode" class="control-label"></label>
-                <input asp-for="CurrentAddress.PostalCode" class="form-control" />
-                <span asp-validation-for="CurrentAddress.PostalCode" class="text-danger"></span>
-            </div>
-            <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next</button>
-        </div>
 
-        <!-- Step 2: Employment -->
-        <div class="tab-pane" id="step2">
-            <h3>Employment</h3>
-            <div class="form-group">
-                <label asp-for="Nationality" class="control-label"></label>
-                <select asp-for="Nationality" class="form-control">
-                    <option>Select an item</option>
-                    <!-- Add options for Nationality -->
-                </select>
-                <span asp-validation-for="Nationality" class="text-danger"></span>
+            <!-- Step 2: Employment -->
+            <div class="tab-pane fade" id="step2" role="tabpanel" aria-labelledby="step2-tab">
+                <h3>Employment</h3>
+                <div class="mb-3">
+                    <label asp-for="Nationality" class="form-label"></label>
+                    <select asp-for="Nationality" class="form-control">
+                        <option value="">Select an item</option>
+                        <!-- Add options for Nationality -->
+                    </select>
+                    <span asp-validation-for="Nationality" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CurrentlyEmployed" class="form-label"></label>
+                    <select asp-for="CurrentlyEmployed" class="form-control">
+                        <option value="">Select an item</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                    <span asp-validation-for="CurrentlyEmployed" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CurrentlyIntern" class="form-label"></label>
+                    <select asp-for="CurrentlyIntern" class="form-control">
+                        <option value="">Select an item</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                    <span asp-validation-for="CurrentlyIntern" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PreviouslyEmployed" class="form-label"></label>
+                    <select asp-for="PreviouslyEmployed" class="form-control">
+                        <option value="">Select an item</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                    <span asp-validation-for="PreviouslyEmployed" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="StudyStation" class="form-label"></label>
+                    <input asp-for="StudyStation" class="form-control" />
+                    <span asp-validation-for="StudyStation" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="InternDutyStation" class="form-label"></label>
+                    <input asp-for="InternDutyStation" class="form-control" />
+                    <span asp-validation-for="InternDutyStation" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="RelativesEmployed" class="form-label"></label>
+                    <select asp-for="RelativesEmployed" class="form-control">
+                        <option value="">Select an item</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                    <span asp-validation-for="RelativesEmployed" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="RelationshipWithRelative" class="form-label"></label>
+                    <input asp-for="RelationshipWithRelative" class="form-control" />
+                    <span asp-validation-for="RelationshipWithRelative" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="DrivingLicense" class="form-label"></label>
+                    <select asp-for="DrivingLicense" class="form-control">
+                        <option value="">Select an item</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                    <span asp-validation-for="DrivingLicense" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="EarliestStartDate" class="form-label"></label>
+                    <input asp-for="EarliestStartDate" class="form-control" type="date" />
+                    <span asp-validation-for="EarliestStartDate" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="NoticePeriod" class="form-label"></label>
+                    <input asp-for="NoticePeriod" class="form-control" />
+                    <span asp-validation-for="NoticePeriod" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ShiftWork" class="form-label"></label>
+                    <select asp-for="ShiftWork" class="form-control">
+                        <option value="">Select an item</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                        <option value="depends">It depends</option>
+                    </select>
+                    <span asp-validation-for="ShiftWork" class="text-danger"></span>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="prevStep(1)">Previous</button>
+                <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next</button>
             </div>
-            <div class="form-group">
-                <label asp-for="CurrentlyEmployed" class="control-label"></label>
-                <select asp-for="CurrentlyEmployed" class="form-control">
-                    <option value="">Select an item</option>
-                    <option value="true">Yes</option>
-                    <option value="false">No</option>
-                </select>
-                <span asp-validation-for="CurrentlyEmployed" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="CurrentlyIntern" class="control-label"></label>
-                <select asp-for="CurrentlyIntern" class="form-control">
-                    <option value="">Select an item</option>
-                    <option value="true">Yes</option>
-                    <option value="false">No</option>
-                </select>
-                <span asp-validation-for="CurrentlyIntern" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PreviouslyEmployed" class="control-label"></label>
-                <select asp-for="PreviouslyEmployed" class="form-control">
-                    <option value="">Select an item</option>
-                    <option value="true">Yes</option>
-                    <option value="false">No</option>
-                </select>
-                <span asp-validation-for="PreviouslyEmployed" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="StudyStation" class="control-label"></label>
-                <input asp-for="StudyStation" class="form-control" />
-                <span asp-validation-for="StudyStation" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="InternDutyStation" class="control-label"></label>
-                <input asp-for="InternDutyStation" class="form-control" />
-                <span asp-validation-for="InternDutyStation" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="RelativesEmployed" class="control-label"></label>
-                <select asp-for="RelativesEmployed" class="form-control">
-                    <option value="">Select an item</option>
-                    <option value="true">Yes</option>
-                    <option value="false">No</option>
-                </select>
-                <span asp-validation-for="RelativesEmployed" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="RelationshipWithRelative" class="control-label"></label>
-                <input asp-for="RelationshipWithRelative" class="form-control" />
-                <span asp-validation-for="RelationshipWithRelative" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DrivingLicense" class="control-label"></label>
-                <select asp-for="DrivingLicense" class="form-control">
-                    <option value="">Select an item</option>
-                    <option value="true">Yes</option>
-                    <option value="false">No</option>
-                </select>
-                <span asp-validation-for="DrivingLicense" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="EarliestStartDate" class="control-label"></label>
-                <input asp-for="EarliestStartDate" class="form-control" type="date" />
-                <span asp-validation-for="EarliestStartDate" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="NoticePeriod" class="control-label"></label>
-                <input asp-for="NoticePeriod" class="form-control" />
-                <span asp-validation-for="NoticePeriod" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ShiftWork" class="control-label"></label>
-                <select asp-for="ShiftWork" class="form-control">
-                    <option value="">Select an item</option>
-                    <option value="true">Yes</option>
-                    <option value="false">No</option>
-                    <option value="depends">It depends</option>
-                </select>
-                <span asp-validation-for="ShiftWork" class="text-danger"></span>
-            </div>
-            <button type="button" class="btn btn-secondary" onclick="prevStep(1)">Previous</button>
-            <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next</button>
-        </div>
 
-        <!-- Step 3: Work Experience and Education -->
-        <div class="tab-pane" id="step3">
-            <h3>Work Experience and Education</h3>
-            <div class="form-group">
-                <label asp-for="YearsOfExperience" class="control-label"></label>
-                <select asp-for="YearsOfExperience" class="form-control">
-                    <option value="">Select an item</option>
-                    <option>0-1 Year</option>
-                    <option>2-3 Years</option>
-                    <option>4-5 Years</option>
-                    <option>5+ Years</option>
-                </select>
-                <span asp-validation-for="YearsOfExperience" class="text-danger"></span>
+            <!-- Step 3: Work Experience and Education -->
+            <div class="tab-pane fade" id="step3" role="tabpanel" aria-labelledby="step3-tab">
+                <h3>Work Experience and Education</h3>
+                <div class="mb-3">
+                    <label asp-for="YearsOfExperience" class="form-label"></label>
+                    <select asp-for="YearsOfExperience" class="form-control">
+                        <option value="">Select an item</option>
+                        <option>0-1 Year</option>
+                        <option>2-3 Years</option>
+                        <option>4-5 Years</option>
+                        <option>5+ Years</option>
+                    </select>
+                    <span asp-validation-for="YearsOfExperience" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="SpecificExperience" class="form-label"></label>
+                    <textarea asp-for="SpecificExperience" class="form-control"></textarea>
+                    <span asp-validation-for="SpecificExperience" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="HighestDegree" class="form-label"></label>
+                    <select asp-for="HighestDegree" class="form-control">
+                        <option value="">Select an item</option>
+                        <option>High School Diploma</option>
+                        <option>Bachelor's Degree</option>
+                        <option>Master's Degree</option>
+                        <option>Ph.D.</option>
+                    </select>
+                    <span asp-validation-for="HighestDegree" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Languages" class="form-label"></label>
+                    <input asp-for="Languages" class="form-control" />
+                    <span asp-validation-for="Languages" class="text-danger"></span>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="prevStep(2)">Previous</button>
+                <button type="button" class="btn btn-primary" onclick="nextStep(4)">Next</button>
             </div>
-            <div class="form-group">
-                <label asp-for="SpecificExperience" class="control-label"></label>
-                <textarea asp-for="SpecificExperience" class="form-control"></textarea>
-                <span asp-validation-for="SpecificExperience" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="HighestDegree" class="control-label"></label>
-                <select asp-for="HighestDegree" class="form-control">
-                    <option value="">Select an item</option>
-                    <option>High School Diploma</option>
-                    <option>Bachelor's Degree</option>
-                    <option>Master's Degree</option>
-                    <option>Ph.D.</option>
-                </select>
-                <span asp-validation-for="HighestDegree" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Languages" class="control-label"></label>
-                <input asp-for="Languages" class="form-control" />
-                <span asp-validation-for="Languages" class="text-danger"></span>
-            </div>
-            <button type="button" class="btn btn-secondary" onclick="prevStep(2)">Previous</button>
-            <button type="button" class="btn btn-primary" onclick="nextStep(4)">Next</button>
-        </div>
 
-        <!-- Step 4: File Upload -->
-        <div class="tab-pane" id="step4">
-            <h3>File Upload</h3>
-            <div class="form-group">
-                <label asp-for="CV" class="control-label"></label>
-                <input asp-for="CV" class="form-control-file" type="file" />
-                <span asp-validation-for="CV" class="text-danger"></span>
+            <!-- Step 4: File Upload -->
+            <div class="tab-pane fade" id="step4" role="tabpanel" aria-labelledby="step4-tab">
+                <h3>File Upload</h3>
+                <div class="mb-3">
+                    <label asp-for="CV" class="form-label"></label>
+                    <input asp-for="CV" class="form-control-file" type="file" />
+                    <span asp-validation-for="CV" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CoverLetter" class="form-label"></label>
+                    <input asp-for="CoverLetter" class="form-control-file" type="file" />
+                    <span asp-validation-for="CoverLetter" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PassportOrID" class="form-label"></label>
+                    <input asp-for="PassportOrID" class="form-control-file" type="file" />
+                    <span asp-validation-for="PassportOrID" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="DegreeCertificates" class="form-label"></label>
+                    <input asp-for="DegreeCertificates" class="form-control-file" type="file" />
+                    <span asp-validation-for="DegreeCertificates" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="AdditionalFiles" class="form-label"></label>
+                    <input asp-for="AdditionalFiles" class="form-control-file" type="file" multiple />
+                    <span asp-validation-for="AdditionalFiles" class="text-danger"></span>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="prevStep(3)">Previous</button>
+                <button type="button" class="btn btn-primary" onclick="nextStep(5)">Next</button>
             </div>
-            <div class="form-group">
-                <label asp-for="CoverLetter" class="control-label"></label>
-                <input asp-for="CoverLetter" class="form-control-file" type="file" />
-                <span asp-validation-for="CoverLetter" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PassportOrID" class="control-label"></label>
-                <input asp-for="PassportOrID" class="form-control-file" type="file" />
-                <span asp-validation-for="PassportOrID" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DegreeCertificates" class="control-label"></label>
-                <input asp-for="DegreeCertificates" class="form-control-file" type="file" />
-                <span asp-validation-for="DegreeCertificates" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="AdditionalFiles" class="control-label"></label>
-                <input asp-for="AdditionalFiles" class="form-control-file" type="file" multiple />
-                <span asp-validation-for="AdditionalFiles" class="text-danger"></span>
-            </div>
-            <button type="button" class="btn btn-secondary" onclick="prevStep(3)">Previous</button>
-            <button type="button" class="btn btn-primary" onclick="nextStep(5)">Next</button>
-        </div>
 
-        <!-- Step 5: Additional Information -->
-        <div class="tab-pane" id="step5">
-            <h3>Additional Information</h3>
-            <div class="form-group">
-                <label asp-for="HowDidYouHearAboutThisPosition" class="control-label"></label>
-                <select asp-for="HowDidYouHearAboutThisPosition" class="form-control">
-                    <option value="">Select an item</option>
-                    <!-- Add other options -->
-                </select>
-                <span asp-validation-for="HowDidYouHearAboutThisPosition" class="text-danger"></span>
+            <!-- Step 5: Additional Information -->
+            <div class="tab-pane fade" id="step5" role="tabpanel" aria-labelledby="step5-tab">
+                <h3>Additional Information</h3>
+                <div class="mb-3">
+                    <label asp-for="HowDidYouHearAboutThisPosition" class="form-label"></label>
+                    <select asp-for="HowDidYouHearAboutThisPosition" class="form-control">
+                        <option value="">Select an item</option>
+                        <!-- Add other options -->
+                    </select>
+                    <span asp-validation-for="HowDidYouHearAboutThisPosition" class="text-danger"></span>
+                </div>
+                <div class="form-check mb-3">
+                    <input asp-for="AppliedToOtherPositions" class="form-check-input" type="checkbox" />
+                    <label asp-for="AppliedToOtherPositions" class="form-check-label"></label>
+                    <span asp-validation-for="AppliedToOtherPositions" class="text-danger"></span>
+                </div>
+                <div class="form-check mb-3">
+                    <input asp-for="ConsiderForOtherPositions" class="form-check-input" type="checkbox" />
+                    <label asp-for="ConsiderForOtherPositions" class="form-check-label"></label>
+                    <span asp-validation-for="ConsiderForOtherPositions" class="text-danger"></span>
+                </div>
+                <div class="form-check mb-3">
+                    <input asp-for="ConfirmAccuracy" class="form-check-input" type="checkbox" />
+                    <label asp-for="ConfirmAccuracy" class="form-check-label">I hereby confirm that the information provided is accurate, correct, and complete, and that the documents submitted along with this application form are genuine.</label>
+                    <span asp-validation-for="ConfirmAccuracy" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Captcha" class="form-label"></label>
+                    <input asp-for="Captcha" class="form-control" />
+                    <span asp-validation-for="Captcha" class="text-danger"></span>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="prevStep(4)">Previous</button>
+                <button type="submit" class="btn btn-primary">Submit my Application</button>
             </div>
-            <div class="form-group">
-                <label asp-for="AppliedToOtherPositions" class="control-label"></label>
-                <input asp-for="AppliedToOtherPositions" class="form-check-input" type="checkbox" />
-                <span asp-validation-for="AppliedToOtherPositions" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ConsiderForOtherPositions" class="control-label"></label>
-                <input asp-for="ConsiderForOtherPositions" class="form-check-input" type="checkbox" />
-                <span asp-validation-for="ConsiderForOtherPositions" class="text-danger"></span>
-            </div>
-            <div class="form-group form-check">
-                <input asp-for="ConfirmAccuracy" class="form-check-input" type="checkbox" />
-                <label asp-for="ConfirmAccuracy" class="form-check-label">I hereby confirm that the information provided is accurate, correct and completed and that the documents submitted along with this application form are genuine.</label>
-                <span asp-validation-for="ConfirmAccuracy" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Captcha" class="control-label"></label>
-                <input asp-for="Captcha" class="form-control" />
-                <span asp-validation-for="Captcha" class="text-danger"></span>
-            </div>
-            <button type="button" class="btn btn-secondary" onclick="prevStep(4)">Previous</button>
-            <button type="submit" class="btn btn-primary">Submit my Application</button>
         </div>
     </div>
 </form>
@@ -291,13 +311,17 @@
 @section Scripts {
     <script>
         function nextStep(step) {
-            $('.tab-pane').removeClass('active');
-            $('#step' + step).addClass('active');
+            $('.tab-pane').removeClass('show active');
+            $('#step' + step).addClass('show active');
+            $('#applicationTabs button').removeClass('active');
+            $('#step' + step + '-tab').addClass('active');
         }
 
         function prevStep(step) {
-            $('.tab-pane').removeClass('active');
-            $('#step' + step).addClass('active');
+            $('.tab-pane').removeClass('show active');
+            $('#step' + step).addClass('show active');
+            $('#applicationTabs button').removeClass('active');
+            $('#step' + step + '-tab').addClass('active');
         }
     </script>
     @await Html.PartialAsync("_ValidationScriptsPartial")

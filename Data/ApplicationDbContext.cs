@@ -12,6 +12,15 @@ namespace JobPortal.Data
         }
 
         public DbSet<Job> Jobs { get; set; }
-        public DbSet<JobPortal.Models.Application> Applications { get; set; }
+        public DbSet<Application> Applications { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Configure Address as an owned entity
+            modelBuilder.Entity<Application>()
+                .OwnsOne(a => a.CurrentAddress);
+        }
     }
 }

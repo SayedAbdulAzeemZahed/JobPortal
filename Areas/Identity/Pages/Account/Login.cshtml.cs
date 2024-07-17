@@ -14,7 +14,7 @@ public class LoginModel : PageModel
     }
 
     [BindProperty]
-    public InputModel Input { get; set; }
+    public InputModel? Input { get; set; }
 
     public string? ReturnUrl { get; set; }
 

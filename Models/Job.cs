@@ -1,5 +1,4 @@
 ﻿using System;
-using System.ComponentModel.DataAnnotations;
 
 namespace JobPortal.Models
 {
@@ -10,8 +9,8 @@ namespace JobPortal.Models
         public string? Description { get; set; }
         public string? CompanyName { get; set; }
         public string? Location { get; set; }
-        public DateTime? PostedDate { get; set; }
-        public DateTime? ExpiryDate { get; set; }
+        public DateTime PostedDate { get; set; }
+        public DateTime ExpiryDate { get; set; }
         public string? JobDescriptionPDF { get; set; }
     }
 }

@@ -2,6 +2,8 @@
 using JobPortal.Data;
 using JobPortal.Models;
 using System.Linq;
+using System.Threading.Tasks;
+using System.IO;
 
 namespace JobPortal.Controllers
 {
@@ -25,13 +27,43 @@ namespace JobPortal.Controllers
                     Description = j.Description ?? "N/A" ,
                     CompanyName = j.CompanyName ?? "N/A" ,
                     Location = j.Location ?? "N/A" ,
-                    PostedDate = j.PostedDate.GetValueOrDefault(DateTime.MinValue) ,
-                    ExpiryDate = j.ExpiryDate.GetValueOrDefault(DateTime.MinValue) ,
-                    JobDescriptionPDF = j.JobDescriptionPDF ?? "No PDF available"
+                    PostedDate = j.PostedDate ,
+                    ExpiryDate = j.ExpiryDate ,
+                    JobDescriptionPDFPath = j.JobDescriptionPDF
                 })
                 .ToList();
 
             return View(vacancies);
+        }
+
+        // Action to display the details of a job
+        public IActionResult Details(int? id)
+        {
+            if ( id == null )
+            {
+                return NotFound();
+            }
+
+            var job = _context.Jobs
+                .Select(j => new JobViewModel
+                {
+                    Id = j.Id ,
+                    Title = j.Title ?? "N/A" ,
+                    Description = j.Description ?? "N/A" ,
+                    CompanyName = j.CompanyName ?? "N/A" ,
+                    Location = j.Location ?? "N/A" ,
+                    PostedDate = j.PostedDate ,
+                    ExpiryDate = j.ExpiryDate ,
+                    JobDescriptionPDFPath = j.JobDescriptionPDF ?? "N/A"
+                })
+                .FirstOrDefault(m => m.Id == id);
+
+            if ( job == null )
+            {
+                return NotFound();
+            }
+
+            return View(job);
         }
 
         // Action to display the application form
@@ -48,9 +80,16 @@ namespace JobPortal.Controllers
             if ( ModelState.IsValid )
             {
                 // Save the uploaded files
+                var uploadPath = Path.Combine(Directory.GetCurrentDirectory() , "wwwroot/uploads");
+
+                if ( !Directory.Exists(uploadPath) )
+                {
+                    Directory.CreateDirectory(uploadPath);
+                }
+
                 if ( model.CV != null )
                 {
-                    var filePath = Path.Combine("wwwroot/uploads" , model.CV.FileName);
+                    var filePath = Path.Combine(uploadPath , model.CV.FileName);
                     using ( var stream = new FileStream(filePath , FileMode.Create) )
                     {
                         await model.CV.CopyToAsync(stream);
@@ -59,7 +98,7 @@ namespace JobPortal.Controllers
 
                 if ( model.CoverLetter != null )
                 {
-                    var filePath = Path.Combine("wwwroot/uploads" , model.CoverLetter.FileName);
+                    var filePath = Path.Combine(uploadPath , model.CoverLetter.FileName);
                     using ( var stream = new FileStream(filePath , FileMode.Create) )
                     {
                         await model.CoverLetter.CopyToAsync(stream);
@@ -68,7 +107,7 @@ namespace JobPortal.Controllers
 
                 if ( model.PassportOrID != null )
                 {
-                    var filePath = Path.Combine("wwwroot/uploads" , model.PassportOrID.FileName);
+                    var filePath = Path.Combine(uploadPath , model.PassportOrID.FileName);
                     using ( var stream = new FileStream(filePath , FileMode.Create) )
                     {
                         await model.PassportOrID.CopyToAsync(stream);
@@ -77,7 +116,7 @@ namespace JobPortal.Controllers
 
                 if ( model.DegreeCertificates != null )
                 {
-                    var filePath = Path.Combine("wwwroot/uploads" , model.DegreeCertificates.FileName);
+                    var filePath = Path.Combine(uploadPath , model.DegreeCertificates.FileName);
                     using ( var stream = new FileStream(filePath , FileMode.Create) )
                     {
                         await model.DegreeCertificates.CopyToAsync(stream);
@@ -88,7 +127,7 @@ namespace JobPortal.Controllers
                 {
                     foreach ( var additionalFile in model.AdditionalFiles )
                     {
-                        var filePath = Path.Combine("wwwroot/uploads" , additionalFile.FileName);
+                        var filePath = Path.Combine(uploadPath , additionalFile.FileName);
                         using ( var stream = new FileStream(filePath , FileMode.Create) )
                         {
                             await additionalFile.CopyToAsync(stream);
@@ -96,49 +135,15 @@ namespace JobPortal.Controllers
                     }
                 }
 
-                // Save the application data to the database (implement your data saving logic here)
+                // Save the application data to the database
+                // Implement your data saving logic here
                 // For example:
-                // _context.Applications.Add(new Application
-                // {
-                //     // map properties from model to the Application entity
-                // });
+                // _context.Applications.Add(new Application { ... });
                 // await _context.SaveChangesAsync();
 
                 return RedirectToAction("Index");
             }
             return View(model);
         }
-
-        // Action to display the details of a specific vacancy
-        public IActionResult Details(int? id)
-        {
-            ViewData["BodyClass"] = "inner-page";
-            if ( id == null )
-            {
-                return NotFound();
-            }
-
-            var job = _context.Jobs
-                .Select(j => new JobViewModel
-                {
-                    Id = j.Id ,
-                    Title = j.Title ?? "N/A" ,
-                    Description = j.Description ?? "N/A" ,
-                    CompanyName = j.CompanyName ?? "N/A" ,
-                    Location = j.Location ?? "N/A" ,
-                    PostedDate = j.PostedDate.GetValueOrDefault(DateTime.MinValue) ,
-                    ExpiryDate = j.ExpiryDate.GetValueOrDefault(DateTime.MinValue) ,
-                    JobDescriptionPDF = j.JobDescriptionPDF ?? "No PDF available"
-                })
-                .FirstOrDefault(m => m.Id == id);
-
-            if ( job == null )
-            {
-                return NotFound();
-            }
-
-            return View(job);
-        }
-
     }
 }

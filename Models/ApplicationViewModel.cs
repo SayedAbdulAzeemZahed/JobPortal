@@ -29,7 +29,7 @@ namespace JobPortal.Models
         public string? ReTypeEmailAddress { get; set; }
 
         // Address
-        public AddressViewModel? CurrentAddress { get; set; }
+        public AddressViewModel CurrentAddress { get; set; } = new AddressViewModel();
 
         // Employment
         public string? Nationality { get; set; }

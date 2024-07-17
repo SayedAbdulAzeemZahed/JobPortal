@@ -3,6 +3,8 @@ using JobPortal.Data;
 using JobPortal.Models;
 using System.Linq;
 using Microsoft.EntityFrameworkCore;
+using System.IO;
+using System.Threading.Tasks;
 
 namespace JobPortal.Controllers
 {
@@ -27,9 +29,9 @@ namespace JobPortal.Controllers
                     Description = j.Description ?? "N/A" ,
                     CompanyName = j.CompanyName ?? "N/A" ,
                     Location = j.Location ?? "N/A" ,
-                    PostedDate = j.PostedDate.GetValueOrDefault(DateTime.MinValue) ,
-                    ExpiryDate = j.ExpiryDate.GetValueOrDefault(DateTime.MinValue) ,
-                    JobDescriptionPDF = j.JobDescriptionPDF ?? "No PDF available"
+                    PostedDate = j.PostedDate ,
+                    ExpiryDate = j.ExpiryDate ,
+                    JobDescriptionPDFPath = j.JobDescriptionPDF ?? "N/A"
                 })
                 .ToList();
             return View(jobs);
@@ -52,9 +54,9 @@ namespace JobPortal.Controllers
                     Description = j.Description ?? "N/A" ,
                     CompanyName = j.CompanyName ?? "N/A" ,
                     Location = j.Location ?? "N/A" ,
-                    PostedDate = j.PostedDate.GetValueOrDefault(DateTime.MinValue) ,
-                    ExpiryDate = j.ExpiryDate.GetValueOrDefault(DateTime.MinValue) ,
-                    JobDescriptionPDF = j.JobDescriptionPDF ?? "No PDF available"
+                    PostedDate = j.PostedDate ,
+                    ExpiryDate = j.ExpiryDate ,
+                    JobDescriptionPDFPath = j.JobDescriptionPDF ?? "N/A"
                 })
                 .FirstOrDefault(m => m.Id == id);
 
@@ -76,11 +78,23 @@ namespace JobPortal.Controllers
         // POST: Jobs/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create([Bind("Id,Title,Description,CompanyName,Location,PostedDate,ExpiryDate,JobDescriptionPDF")] JobViewModel job)
+        public async Task<IActionResult> Create([Bind("Id,Title,Description,CompanyName,Location,PostedDate,ExpiryDate,JobDescriptionPDF")] JobViewModel job)
         {
             ViewData["BodyClass"] = "inner-page";
             if ( ModelState.IsValid )
             {
+                string filePath = null;
+                if ( job.JobDescriptionPDF != null )
+                {
+                    var fileName = Path.GetFileName(job.JobDescriptionPDF.FileName);
+                    var uploadPath = Path.Combine("wwwroot/uploads" , fileName);
+                    filePath = Path.Combine("uploads" , fileName);
+                    using ( var stream = new FileStream(uploadPath , FileMode.Create) )
+                    {
+                        await job.JobDescriptionPDF.CopyToAsync(stream);
+                    }
+                }
+
                 var newJob = new Job
                 {
                     Title = job.Title ,
@@ -89,11 +103,11 @@ namespace JobPortal.Controllers
                     Location = job.Location ,
                     PostedDate = job.PostedDate ,
                     ExpiryDate = job.ExpiryDate ,
-                    JobDescriptionPDF = job.JobDescriptionPDF
+                    JobDescriptionPDF = filePath
                 };
 
                 _context.Add(newJob);
-                _context.SaveChanges();
+                await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
             return View(job);
@@ -116,9 +130,9 @@ namespace JobPortal.Controllers
                     Description = j.Description ,
                     CompanyName = j.CompanyName ,
                     Location = j.Location ,
-                    PostedDate = j.PostedDate.GetValueOrDefault(DateTime.MinValue) ,
-                    ExpiryDate = j.ExpiryDate.GetValueOrDefault(DateTime.MinValue) ,
-                    JobDescriptionPDF = j.JobDescriptionPDF
+                    PostedDate = j.PostedDate ,
+                    ExpiryDate = j.ExpiryDate ,
+                    JobDescriptionPDFPath = j.JobDescriptionPDF ?? "N/A"
                 })
                 .FirstOrDefault(j => j.Id == id);
 
@@ -132,7 +146,7 @@ namespace JobPortal.Controllers
         // POST: Jobs/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id , [Bind("Id,Title,Description,CompanyName,Location,PostedDate,ExpiryDate,JobDescriptionPDF")] JobViewModel job)
+        public async Task<IActionResult> Edit(int id , [Bind("Id,Title,Description,CompanyName,Location,PostedDate,ExpiryDate,JobDescriptionPDF")] JobViewModel job)
         {
             ViewData["BodyClass"] = "inner-page";
             if ( id != job.Id )
@@ -144,20 +158,33 @@ namespace JobPortal.Controllers
             {
                 try
                 {
-                    var updatedJob = new Job
+                    var updatedJob = await _context.Jobs.FindAsync(job.Id);
+                    if ( updatedJob == null )
                     {
-                        Id = job.Id ,
-                        Title = job.Title ,
-                        Description = job.Description ,
-                        CompanyName = job.CompanyName ,
-                        Location = job.Location ,
-                        PostedDate = job.PostedDate ,
-                        ExpiryDate = job.ExpiryDate ,
-                        JobDescriptionPDF = job.JobDescriptionPDF
-                    };
+                        return NotFound();
+                    }
+
+                    updatedJob.Title = job.Title;
+                    updatedJob.Description = job.Description;
+                    updatedJob.CompanyName = job.CompanyName;
+                    updatedJob.Location = job.Location;
+                    updatedJob.PostedDate = job.PostedDate;
+                    updatedJob.ExpiryDate = job.ExpiryDate;
+
+                    if ( job.JobDescriptionPDF != null )
+                    {
+                        var fileName = Path.GetFileName(job.JobDescriptionPDF.FileName);
+                        var uploadPath = Path.Combine("wwwroot/uploads" , fileName);
+                        var filePath = Path.Combine("uploads" , fileName);
+                        using ( var stream = new FileStream(uploadPath , FileMode.Create) )
+                        {
+                            await job.JobDescriptionPDF.CopyToAsync(stream);
+                        }
+                        updatedJob.JobDescriptionPDF = filePath;
+                    }
 
                     _context.Update(updatedJob);
-                    _context.SaveChanges();
+                    await _context.SaveChangesAsync();
                 }
                 catch ( DbUpdateConcurrencyException )
                 {
@@ -192,9 +219,9 @@ namespace JobPortal.Controllers
                     Description = j.Description ?? "N/A" ,
                     CompanyName = j.CompanyName ?? "N/A" ,
                     Location = j.Location ?? "N/A" ,
-                    PostedDate = j.PostedDate.GetValueOrDefault(DateTime.MinValue) ,
-                    ExpiryDate = j.ExpiryDate.GetValueOrDefault(DateTime.MinValue) ,
-                    JobDescriptionPDF = j.JobDescriptionPDF ?? "No PDF available"
+                    PostedDate = j.PostedDate ,
+                    ExpiryDate = j.ExpiryDate ,
+                    JobDescriptionPDFPath = j.JobDescriptionPDF ?? "N/A"
                 })
                 .FirstOrDefault(m => m.Id == id);
 
@@ -209,11 +236,11 @@ namespace JobPortal.Controllers
         // POST: Jobs/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public IActionResult DeleteConfirmed(int id)
+        public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var job = _context.Jobs.Find(id);
+            var job = await _context.Jobs.FindAsync(id);
             _context.Jobs.Remove(job);
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
