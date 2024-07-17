@@ -1,6 +1,6 @@
-﻿using JobPortal.Models;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using JobPortal.Models;
 
 namespace JobPortal.Data
 {
@@ -12,5 +12,6 @@ namespace JobPortal.Data
         }
 
         public DbSet<Job> Jobs { get; set; }
+        public DbSet<JobPortal.Models.Application> Applications { get; set; }
     }
 }

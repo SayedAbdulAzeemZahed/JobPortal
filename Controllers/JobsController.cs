@@ -18,21 +18,47 @@ namespace JobPortal.Controllers
         // GET: Jobs
         public IActionResult Index()
         {
-            var jobs = _context.Jobs.ToList();
+            ViewData["BodyClass"] = "inner-page";
+            var jobs = _context.Jobs
+                .Select(j => new JobViewModel
+                {
+                    Id = j.Id ,
+                    Title = j.Title ?? "N/A" ,
+                    Description = j.Description ?? "N/A" ,
+                    CompanyName = j.CompanyName ?? "N/A" ,
+                    Location = j.Location ?? "N/A" ,
+                    PostedDate = j.PostedDate.GetValueOrDefault(DateTime.MinValue) ,
+                    ExpiryDate = j.ExpiryDate.GetValueOrDefault(DateTime.MinValue) ,
+                    JobDescriptionPDF = j.JobDescriptionPDF ?? "No PDF available"
+                })
+                .ToList();
             return View(jobs);
         }
 
         // GET: Jobs/Details/5
         public IActionResult Details(int? id)
         {
-            if (id == null)
+            ViewData["BodyClass"] = "inner-page";
+            if ( id == null )
             {
                 return NotFound();
             }
 
             var job = _context.Jobs
+                .Select(j => new JobViewModel
+                {
+                    Id = j.Id ,
+                    Title = j.Title ?? "N/A" ,
+                    Description = j.Description ?? "N/A" ,
+                    CompanyName = j.CompanyName ?? "N/A" ,
+                    Location = j.Location ?? "N/A" ,
+                    PostedDate = j.PostedDate.GetValueOrDefault(DateTime.MinValue) ,
+                    ExpiryDate = j.ExpiryDate.GetValueOrDefault(DateTime.MinValue) ,
+                    JobDescriptionPDF = j.JobDescriptionPDF ?? "No PDF available"
+                })
                 .FirstOrDefault(m => m.Id == id);
-            if (job == null)
+
+            if ( job == null )
             {
                 return NotFound();
             }
@@ -43,17 +69,30 @@ namespace JobPortal.Controllers
         // GET: Jobs/Create
         public IActionResult Create()
         {
+            ViewData["BodyClass"] = "inner-page";
             return View();
         }
 
         // POST: Jobs/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create([Bind("Id,Title,Description,CompanyName,Location,PostedDate,ExpiryDate")] Job job)
+        public IActionResult Create([Bind("Id,Title,Description,CompanyName,Location,PostedDate,ExpiryDate,JobDescriptionPDF")] JobViewModel job)
         {
-            if (ModelState.IsValid)
+            ViewData["BodyClass"] = "inner-page";
+            if ( ModelState.IsValid )
             {
-                _context.Add(job);
+                var newJob = new Job
+                {
+                    Title = job.Title ,
+                    Description = job.Description ,
+                    CompanyName = job.CompanyName ,
+                    Location = job.Location ,
+                    PostedDate = job.PostedDate ,
+                    ExpiryDate = job.ExpiryDate ,
+                    JobDescriptionPDF = job.JobDescriptionPDF
+                };
+
+                _context.Add(newJob);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
@@ -63,13 +102,27 @@ namespace JobPortal.Controllers
         // GET: Jobs/Edit/5
         public IActionResult Edit(int? id)
         {
-            if (id == null)
+            ViewData["BodyClass"] = "inner-page";
+            if ( id == null )
             {
                 return NotFound();
             }
 
-            var job = _context.Jobs.Find(id);
-            if (job == null)
+            var job = _context.Jobs
+                .Select(j => new JobViewModel
+                {
+                    Id = j.Id ,
+                    Title = j.Title ,
+                    Description = j.Description ,
+                    CompanyName = j.CompanyName ,
+                    Location = j.Location ,
+                    PostedDate = j.PostedDate.GetValueOrDefault(DateTime.MinValue) ,
+                    ExpiryDate = j.ExpiryDate.GetValueOrDefault(DateTime.MinValue) ,
+                    JobDescriptionPDF = j.JobDescriptionPDF
+                })
+                .FirstOrDefault(j => j.Id == id);
+
+            if ( job == null )
             {
                 return NotFound();
             }
@@ -79,23 +132,36 @@ namespace JobPortal.Controllers
         // POST: Jobs/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, [Bind("Id,Title,Description,CompanyName,Location,PostedDate,ExpiryDate")] Job job)
+        public IActionResult Edit(int id , [Bind("Id,Title,Description,CompanyName,Location,PostedDate,ExpiryDate,JobDescriptionPDF")] JobViewModel job)
         {
-            if (id != job.Id)
+            ViewData["BodyClass"] = "inner-page";
+            if ( id != job.Id )
             {
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            if ( ModelState.IsValid )
             {
                 try
                 {
-                    _context.Update(job);
+                    var updatedJob = new Job
+                    {
+                        Id = job.Id ,
+                        Title = job.Title ,
+                        Description = job.Description ,
+                        CompanyName = job.CompanyName ,
+                        Location = job.Location ,
+                        PostedDate = job.PostedDate ,
+                        ExpiryDate = job.ExpiryDate ,
+                        JobDescriptionPDF = job.JobDescriptionPDF
+                    };
+
+                    _context.Update(updatedJob);
                     _context.SaveChanges();
                 }
-                catch (DbUpdateConcurrencyException)
+                catch ( DbUpdateConcurrencyException )
                 {
-                    if (!JobExists(job.Id))
+                    if ( !JobExists(job.Id) )
                     {
                         return NotFound();
                     }
@@ -112,14 +178,27 @@ namespace JobPortal.Controllers
         // GET: Jobs/Delete/5
         public IActionResult Delete(int? id)
         {
-            if (id == null)
+            ViewData["BodyClass"] = "inner-page";
+            if ( id == null )
             {
                 return NotFound();
             }
 
             var job = _context.Jobs
+                .Select(j => new JobViewModel
+                {
+                    Id = j.Id ,
+                    Title = j.Title ?? "N/A" ,
+                    Description = j.Description ?? "N/A" ,
+                    CompanyName = j.CompanyName ?? "N/A" ,
+                    Location = j.Location ?? "N/A" ,
+                    PostedDate = j.PostedDate.GetValueOrDefault(DateTime.MinValue) ,
+                    ExpiryDate = j.ExpiryDate.GetValueOrDefault(DateTime.MinValue) ,
+                    JobDescriptionPDF = j.JobDescriptionPDF ?? "No PDF available"
+                })
                 .FirstOrDefault(m => m.Id == id);
-            if (job == null)
+
+            if ( job == null )
             {
                 return NotFound();
             }

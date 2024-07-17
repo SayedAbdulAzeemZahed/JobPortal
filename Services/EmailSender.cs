@@ -27,11 +27,11 @@ namespace JobPortal.Services
             };
             emailToSend.Body = builder.ToMessageBody();
 
-            using var smtp = new MailKit.Net.Smtp.SmtpClient();
-            smtp.Connect(_configuration["MailSettings:Host"] , int.Parse(_configuration["MailSettings:Port"]) , MailKit.Security.SecureSocketOptions.StartTls);
-            smtp.Authenticate(_configuration["MailSettings:Mail"] , _configuration["MailSettings:Password"]);
-            await smtp.SendAsync(emailToSend);
-            smtp.Disconnect(true);
+            //using var smtp = new MailKit.Net.Smtp.SmtpClient();
+            //smtp.Connect(_configuration["MailSettings:Host"] , int.Parse(_configuration["MailSettings:Port"]) , MailKit.Security.SecureSocketOptions.StartTls);
+            //smtp.Authenticate(_configuration["MailSettings:Mail"] , _configuration["MailSettings:Password"]);
+            //await smtp.SendAsync(emailToSend);
+            //smtp.Disconnect(true);
         }
     }
 }

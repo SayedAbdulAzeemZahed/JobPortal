@@ -1,11 +1,19 @@
-﻿@model IEnumerable<JobPortal.Models.Job>
+﻿@model IEnumerable<JobPortal.Models.JobViewModel>
 
-<h1>Job Listings</h1>
+@{
+    ViewData["BodyClass"] = "inner-page"; // Inner page class
+    ViewData["Title"] = "Job Listings";
+}
+
+<br />
+<br />
+<br />
+<br />
 
 <p>
     <a asp-action="Create" class="btn btn-primary">Create New Job</a>
 </p>
-
+<br />
 <table class="table">
     <thead>
         <tr>
@@ -18,14 +26,14 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var item in Model)
+        @foreach ( var item in Model )
         {
             <tr>
                 <td>@item.Title</td>
                 <td>@item.CompanyName</td>
                 <td>@item.Location</td>
-                <td>@item.PostedDate.ToShortDateString()</td>
-                <td>@item.ExpiryDate.ToShortDateString()</td>
+                <td>@item.PostedDate.ToString("d")</td>
+                <td>@item.ExpiryDate.ToString("d")</td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">Edit</a>
                     <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info">Details</a>

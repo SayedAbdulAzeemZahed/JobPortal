@@ -53,6 +53,9 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default" ,
     pattern: "{controller=Home}/{action=Index}/{id?}");
+//pattern: "{controller=Vacancies}/{action=Index}/{id?}");
+//pattern: "{controller=Vacancies}/{action=Apply}/{id?}");
+//pattern: "{controller=Jobs}/{action=Index}/{id?}");
 
 app.MapRazorPages();
 app.Run();

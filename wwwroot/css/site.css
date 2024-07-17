@@ -27,9 +27,16 @@ body {
     min-height: 100vh;
     margin: 0;
     font-family: Arial, sans-serif;
-    background: url('/images/background-jobportal.jpg') no-repeat center center fixed;
-    background-size: cover;
 }
+
+ /*   body.landing-page {
+        background: url('/images/background-jobportal.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }*/
+
+    body.inner-page {
+        background: #fff;
+    }
 
 .card {
     border-radius: 15px;

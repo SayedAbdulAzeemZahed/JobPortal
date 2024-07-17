@@ -1,0 +1,63 @@
+﻿@model JobPortal.Models.JobViewModel
+
+@{
+    ViewData["BodyClass"] = "inner-page"; // default class for inner pages
+    ViewData["Title"] = "Details";
+}
+<br />
+<br />
+<br />
+<h2>Details</h2>
+
+<div>
+    <h4>Job</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Title
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Title
+        </dd>
+        <dt class="col-sm-2">
+            Description
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Description
+        </dd>
+        <dt class="col-sm-2">
+            Company Name
+        </dt>
+        <dd class="col-sm-10">
+            @Model.CompanyName
+        </dd>
+        <dt class="col-sm-2">
+            Location
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Location
+        </dd>
+        <dt class="col-sm-2">
+            Posted Date
+        </dt>
+        <dd class="col-sm-10">
+            @Model.PostedDate.ToString("d")
+        </dd>
+        <dt class="col-sm-2">
+            Expiry Date
+        </dt>
+        <dd class="col-sm-10">
+            @Model.ExpiryDate.ToString("d")
+        </dd>
+        <dt class="col-sm-2">
+            Job Description PDF
+        </dt>
+        <dd class="col-sm-10">
+            @Model.JobDescriptionPDF
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Apply" asp-route-jobTitle="@Model.Title" class="btn btn-primary">Apply</a> |
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

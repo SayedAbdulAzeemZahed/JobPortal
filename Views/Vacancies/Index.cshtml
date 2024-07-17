@@ -1,0 +1,38 @@
+﻿@model IEnumerable<JobPortal.Models.JobViewModel>
+
+@{
+    ViewData["BodyClass"] = "inner-page"; // default class for inner pages
+    ViewData["Title"] = "Vacancies";
+}
+
+<br />
+<br />
+<br />
+<h2>Vacancies</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach ( var job in Model )
+        {
+            <tr>
+                <td>@job.Title</td>
+                <td>@job.Description</td>
+                <td>@job.CompanyName</td>
+                <td>@job.Location</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@job.Id" class="btn btn-info">Details</a>
+                    <a asp-action="Apply" asp-route-jobTitle="@job.Title" class="btn btn-primary">Apply</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
