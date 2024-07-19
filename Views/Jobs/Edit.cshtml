@@ -1,7 +1,7 @@
 ﻿@model JobPortal.Models.JobViewModel
 
 @{
-    ViewData["BodyClass"] = "inner-page"; // default class for inner pages
+    ViewData["BodyClass"] = "inner-page";
     ViewData["Title"] = "Edit Job";
 }
 <br />
@@ -13,7 +13,7 @@
     <h4>Job</h4>
     <hr />
     <div class="row">
-        <div class="col-md-4">
+        <div class="col-md-12">
             <form asp-action="Edit" method="post" enctype="multipart/form-data">
                 <div class="form-group">
                     <input type="hidden" asp-for="Id" />
@@ -49,15 +49,43 @@
                     <span asp-validation-for="ExpiryDate" class="text-danger"></span>
                 </div>
                 <div class="form-group">
-                    <label asp-for="JobDescriptionPDF" class="control-label"></label>
-                    <input asp-for="JobDescriptionPDF" class="form-control-file" type="file" />
+                    <label asp-for="JobDescriptionPDF" class="control-label" style="display:none;"></label>
+                    <div class="custom-file-upload">
+                        <input id="JobDescriptionPDFText" type="text" class="form-control" readonly placeholder="Upload Job Description PDF">
+                        <label class="btn btn-primary">
+                            <input asp-for="JobDescriptionPDF" id="JobDescriptionPDF" type="file" style="display:none;" />
+                            Browse
+                        </label>
+                        <button id="removeButton" type="button" class="btn btn-danger">Remove</button>
+                    </div>
                     <span asp-validation-for="JobDescriptionPDF" class="text-danger"></span>
                 </div>
                 <div class="form-group">
                     <input type="submit" value="Save" class="btn btn-primary" />
-                    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+                    <a asp-action="Index" class="btn btn-secondary">Back</a>
                 </div>
             </form>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        document.getElementById('JobDescriptionPDF').addEventListener('change', function () {
+            var fileName = this.files[0].name;
+            document.getElementById('JobDescriptionPDFText').value = fileName;
+        });
+
+        document.querySelector('label.btn.btn-primary').addEventListener('click', function () {
+            document.getElementById('JobDescriptionPDF').click();
+        });
+
+        document.getElementById('removeButton').addEventListener('click', function () {
+            document.getElementById('JobDescriptionPDFText').value = '';
+            document.getElementById('JobDescriptionPDF').value = '';
+        });
+    </script>
+}

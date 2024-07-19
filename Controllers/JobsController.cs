@@ -87,7 +87,7 @@ namespace JobPortal.Controllers
                 if ( job.JobDescriptionPDF != null )
                 {
                     var fileName = Path.GetFileName(job.JobDescriptionPDF.FileName);
-                    var uploadPath = Path.Combine("wwwroot/uploads" , fileName);
+                    var uploadPath = Path.Combine(Directory.GetCurrentDirectory() , "wwwroot/uploads" , fileName);
                     filePath = Path.Combine("uploads" , fileName);
                     using ( var stream = new FileStream(uploadPath , FileMode.Create) )
                     {
@@ -174,7 +174,7 @@ namespace JobPortal.Controllers
                     if ( job.JobDescriptionPDF != null )
                     {
                         var fileName = Path.GetFileName(job.JobDescriptionPDF.FileName);
-                        var uploadPath = Path.Combine("wwwroot/uploads" , fileName);
+                        var uploadPath = Path.Combine(Directory.GetCurrentDirectory() , "wwwroot/uploads" , fileName);
                         var filePath = Path.Combine("uploads" , fileName);
                         using ( var stream = new FileStream(uploadPath , FileMode.Create) )
                         {
