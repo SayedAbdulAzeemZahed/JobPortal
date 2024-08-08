@@ -244,6 +244,8 @@
             <!-- Step 4: File Upload -->
             <div class="tab-pane fade" id="step4" role="tabpanel" aria-labelledby="step4-tab">
                 <h3>File Upload</h3>
+
+                <!-- CV Upload -->
                 <div class="mb-3">
                     <label asp-for="CV" class="form-label"></label>
                     <div class="custom-file-upload">
@@ -256,6 +258,8 @@
                     </div>
                     <span asp-validation-for="CV" class="text-danger"></span>
                 </div>
+
+                <!-- Cover Letter Upload -->
                 <div class="mb-3">
                     <label asp-for="CoverLetter" class="form-label"></label>
                     <div class="custom-file-upload">
@@ -268,6 +272,8 @@
                     </div>
                     <span asp-validation-for="CoverLetter" class="text-danger"></span>
                 </div>
+
+                <!-- Passport or ID Upload -->
                 <div class="mb-3">
                     <label asp-for="PassportOrID" class="form-label"></label>
                     <div class="custom-file-upload">
@@ -280,6 +286,8 @@
                     </div>
                     <span asp-validation-for="PassportOrID" class="text-danger"></span>
                 </div>
+
+                <!-- Degree Certificates Upload -->
                 <div class="mb-3">
                     <label asp-for="DegreeCertificates" class="form-label"></label>
                     <div class="custom-file-upload">
@@ -292,6 +300,8 @@
                     </div>
                     <span asp-validation-for="DegreeCertificates" class="text-danger"></span>
                 </div>
+
+                <!-- Additional Files Upload -->
                 <div class="mb-3">
                     <label asp-for="AdditionalFiles" class="form-label"></label>
                     <div class="custom-file-upload">
@@ -351,36 +361,38 @@
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
     <script>
-        document.querySelectorAll('label.btn.btn-primary').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var input = btn.querySelector('input[type="file"]');
-                input.click();
-            });
-        });
-
+        // Attach event listeners to all file input elements
         document.querySelectorAll('input[type="file"]').forEach(function (input) {
             input.addEventListener('change', function () {
+                // Get the file name of the selected file
                 var fileName = this.files[0].name;
+
+                // Find the corresponding text input field and set its value to the file name
                 var textInput = input.closest('.custom-file-upload').querySelector('input[type="text"]');
                 textInput.value = fileName;
             });
         });
 
+        // Remove the selected file and reset the input fields
         function removeFile(button) {
             var container = button.closest('.custom-file-upload');
             container.querySelector('input[type="text"]').value = '';
             container.querySelector('input[type="file"]').value = '';
         }
 
+        // Navigate to the next step in the form
         function nextStep(step) {
             var tab = new bootstrap.Tab(document.getElementById('step' + step + '-tab'));
             tab.show();
         }
 
+        // Navigate to the previous step in the form
         function prevStep(step) {
             var tab = new bootstrap.Tab(document.getElementById('step' + step + '-tab'));
             tab.show();
         }
     </script>
+
+
     @await Html.PartialAsync("_ValidationScriptsPartial")
 }
