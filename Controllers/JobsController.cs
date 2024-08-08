@@ -212,7 +212,7 @@ namespace JobPortal.Controllers
             }
 
             var job = _context.Jobs
-                .Select(j => new JobViewModel
+                .Select(j => new Job
                 {
                     Id = j.Id ,
                     Title = j.Title ?? "N/A" ,
@@ -221,7 +221,7 @@ namespace JobPortal.Controllers
                     Location = j.Location ?? "N/A" ,
                     PostedDate = j.PostedDate ,
                     ExpiryDate = j.ExpiryDate ,
-                    JobDescriptionPDFPath = j.JobDescriptionPDF ?? "N/A"
+                    JobDescriptionPDF = j.JobDescriptionPDF
                 })
                 .FirstOrDefault(m => m.Id == id);
 
@@ -239,8 +239,12 @@ namespace JobPortal.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var job = await _context.Jobs.FindAsync(id);
-            _context.Jobs.Remove(job);
-            await _context.SaveChangesAsync();
+            if ( job != null )
+            {
+                _context.Jobs.Remove(job);
+                await _context.SaveChangesAsync();
+            }
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -249,4 +253,5 @@ namespace JobPortal.Controllers
             return _context.Jobs.Any(e => e.Id == id);
         }
     }
+
 }
