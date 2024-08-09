@@ -12,7 +12,7 @@
 <body class="@ViewData["BodyClass"]">
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary" style="position: absolute; top: 0; left: 0; width: 100%;">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#">JobPortal</a>
+            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Job Portal</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -22,7 +22,8 @@
                         <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Jobs" asp-action="Index">Vacancies</a>
+                        @* <a class="nav-link" asp-area="" asp-controller="Jobs" asp-action="Index">Vacancies</a> *@
+                        <a class="nav-link" asp-area="" asp-controller="Vacancies" asp-action="Index">Vacancies</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" asp-area="" asp-controller="Home" asp-action="About">About</a>

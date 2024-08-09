@@ -33,24 +33,24 @@
             <!-- Step 1: Personal Information -->
             <div class="tab-pane fade show active" id="step1" role="tabpanel" aria-labelledby="step1-tab">
                 <div class="mb-3">
-                    <label asp-for="FirstName" class="form-label"></label>
+                    <label asp-for="FirstName" class="form-label">First Name</label>
                     <input asp-for="FirstName" class="form-control" />
                     <span asp-validation-for="FirstName" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="Surname" class="form-label"></label>
+                    <label asp-for="Surname" class="form-label">Surname</label>
                     <input asp-for="Surname" class="form-control" />
                     <span asp-validation-for="Surname" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="DateOfBirth" class="form-label"></label>
+                    <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
                     <input asp-for="DateOfBirth" class="form-control" type="date" />
                     <span asp-validation-for="DateOfBirth" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="Gender" class="form-label"></label>
+                    <label asp-for="Gender" class="form-label">Gender</label>
                     <select asp-for="Gender" class="form-control">
-                        <option value="">Select</option>
+                        <option value="">Select Gender</option>
                         <option value="Male">Male</option>
                         <option value="Female">Female</option>
                         <option value="Other">Other</option>
@@ -58,45 +58,45 @@
                     <span asp-validation-for="Gender" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
                     <input asp-for="PhoneNumber" class="form-control" />
                     <span asp-validation-for="PhoneNumber" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="EmailAddress" class="form-label"></label>
+                    <label asp-for="EmailAddress" class="form-label">Email Address</label>
                     <input asp-for="EmailAddress" class="form-control" type="email" />
                     <span asp-validation-for="EmailAddress" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="ReTypeEmailAddress" class="form-label"></label>
+                    <label asp-for="ReTypeEmailAddress" class="form-label">Confirm Email Address</label>
                     <input asp-for="ReTypeEmailAddress" class="form-control" type="email" />
                     <span asp-validation-for="ReTypeEmailAddress" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="CurrentAddress.Street" class="form-label"></label>
+                    <label asp-for="CurrentAddress.Street" class="form-label">Street Address</label>
                     <input asp-for="CurrentAddress.Street" class="form-control" />
                     <span asp-validation-for="CurrentAddress.Street" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="CurrentAddress.HouseNumber" class="form-label"></label>
+                    <label asp-for="CurrentAddress.HouseNumber" class="form-label">House Number</label>
                     <input asp-for="CurrentAddress.HouseNumber" class="form-control" />
                     <span asp-validation-for="CurrentAddress.HouseNumber" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="CurrentAddress.TownOrCity" class="form-label"></label>
+                    <label asp-for="CurrentAddress.TownOrCity" class="form-label">Town/City</label>
                     <input asp-for="CurrentAddress.TownOrCity" class="form-control" />
                     <span asp-validation-for="CurrentAddress.TownOrCity" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="CurrentAddress.Country" class="form-label"></label>
+                    <label asp-for="CurrentAddress.Country" class="form-label">Country</label>
                     <select asp-for="CurrentAddress.Country" class="form-control">
-                        <option value="">Select</option>
+                        <option value="">Select Country</option>
                         <!-- Add other countries -->
                     </select>
                     <span asp-validation-for="CurrentAddress.Country" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="CurrentAddress.PostalCode" class="form-label"></label>
+                    <label asp-for="CurrentAddress.PostalCode" class="form-label">Postal Code</label>
                     <input asp-for="CurrentAddress.PostalCode" class="form-control" />
                     <span asp-validation-for="CurrentAddress.PostalCode" class="text-danger"></span>
                 </div>
@@ -111,87 +111,87 @@
             <div class="tab-pane fade" id="step2" role="tabpanel" aria-labelledby="step2-tab">
                 <h3>Employment</h3>
                 <div class="mb-3">
-                    <label asp-for="Nationality" class="form-label"></label>
+                    <label asp-for="Nationality" class="form-label">Nationality</label>
                     <select asp-for="Nationality" class="form-control">
-                        <option value="">Select an item</option>
+                        <option value="">Select Nationality</option>
                         <!-- Add options for Nationality -->
                     </select>
                     <span asp-validation-for="Nationality" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="CurrentlyEmployed" class="form-label"></label>
+                    <label asp-for="CurrentlyEmployed" class="form-label">Currently Employed</label>
                     <select asp-for="CurrentlyEmployed" class="form-control">
-                        <option value="">Select an item</option>
+                        <option value="">Select</option>
                         <option value="true">Yes</option>
                         <option value="false">No</option>
                     </select>
                     <span asp-validation-for="CurrentlyEmployed" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="CurrentlyIntern" class="form-label"></label>
+                    <label asp-for="CurrentlyIntern" class="form-label">Currently Intern</label>
                     <select asp-for="CurrentlyIntern" class="form-control">
-                        <option value="">Select an item</option>
+                        <option value="">Select</option>
                         <option value="true">Yes</option>
                         <option value="false">No</option>
                     </select>
                     <span asp-validation-for="CurrentlyIntern" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="PreviouslyEmployed" class="form-label"></label>
+                    <label asp-for="PreviouslyEmployed" class="form-label">Previously Employed</label>
                     <select asp-for="PreviouslyEmployed" class="form-control">
-                        <option value="">Select an item</option>
+                        <option value="">Select</option>
                         <option value="true">Yes</option>
                         <option value="false">No</option>
                     </select>
                     <span asp-validation-for="PreviouslyEmployed" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="StudyStation" class="form-label"></label>
+                    <label asp-for="StudyStation" class="form-label">Study Station</label>
                     <input asp-for="StudyStation" class="form-control" />
                     <span asp-validation-for="StudyStation" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="InternDutyStation" class="form-label"></label>
+                    <label asp-for="InternDutyStation" class="form-label">Intern Duty Station</label>
                     <input asp-for="InternDutyStation" class="form-control" />
                     <span asp-validation-for="InternDutyStation" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="RelativesEmployed" class="form-label"></label>
+                    <label asp-for="RelativesEmployed" class="form-label">Relatives Employed</label>
                     <select asp-for="RelativesEmployed" class="form-control">
-                        <option value="">Select an item</option>
+                        <option value="">Select</option>
                         <option value="true">Yes</option>
                         <option value="false">No</option>
                     </select>
                     <span asp-validation-for="RelativesEmployed" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="RelationshipWithRelative" class="form-label"></label>
+                    <label asp-for="RelationshipWithRelative" class="form-label">Relationship With Relative</label>
                     <input asp-for="RelationshipWithRelative" class="form-control" />
                     <span asp-validation-for="RelationshipWithRelative" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="DrivingLicense" class="form-label"></label>
+                    <label asp-for="DrivingLicense" class="form-label">Driving License</label>
                     <select asp-for="DrivingLicense" class="form-control">
-                        <option value="">Select an item</option>
+                        <option value="">Select</option>
                         <option value="true">Yes</option>
                         <option value="false">No</option>
                     </select>
                     <span asp-validation-for="DrivingLicense" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="EarliestStartDate" class="form-label"></label>
+                    <label asp-for="EarliestStartDate" class="form-label">Earliest Start Date</label>
                     <input asp-for="EarliestStartDate" class="form-control" type="date" />
                     <span asp-validation-for="EarliestStartDate" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="NoticePeriod" class="form-label"></label>
+                    <label asp-for="NoticePeriod" class="form-label">Notice Period</label>
                     <input asp-for="NoticePeriod" class="form-control" />
                     <span asp-validation-for="NoticePeriod" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="ShiftWork" class="form-label"></label>
+                    <label asp-for="ShiftWork" class="form-label">Shift Work</label>
                     <select asp-for="ShiftWork" class="form-control">
-                        <option value="">Select an item</option>
+                        <option value="">Select</option>
                         <option value="true">Yes</option>
                         <option value="false">No</option>
                         <option value="depends">It depends</option>
@@ -206,9 +206,9 @@
             <div class="tab-pane fade" id="step3" role="tabpanel" aria-labelledby="step3-tab">
                 <h3>Work Experience and Education</h3>
                 <div class="mb-3">
-                    <label asp-for="YearsOfExperience" class="form-label"></label>
+                    <label asp-for="YearsOfExperience" class="form-label">Years of Experience</label>
                     <select asp-for="YearsOfExperience" class="form-control">
-                        <option value="">Select an item</option>
+                        <option value="">Select</option>
                         <option>0-1 Year</option>
                         <option>2-3 Years</option>
                         <option>4-5 Years</option>
@@ -217,14 +217,14 @@
                     <span asp-validation-for="YearsOfExperience" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="SpecificExperience" class="form-label"></label>
+                    <label asp-for="SpecificExperience" class="form-label">Specific Experience</label>
                     <textarea asp-for="SpecificExperience" class="form-control"></textarea>
                     <span asp-validation-for="SpecificExperience" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="HighestDegree" class="form-label"></label>
+                    <label asp-for="HighestDegree" class="form-label">Highest Degree</label>
                     <select asp-for="HighestDegree" class="form-control">
-                        <option value="">Select an item</option>
+                        <option value="">Select</option>
                         <option>High School Diploma</option>
                         <option>Bachelor's Degree</option>
                         <option>Master's Degree</option>
@@ -233,7 +233,7 @@
                     <span asp-validation-for="HighestDegree" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="Languages" class="form-label"></label>
+                    <label asp-for="Languages" class="form-label">Languages</label>
                     <input asp-for="Languages" class="form-control" />
                     <span asp-validation-for="Languages" class="text-danger"></span>
                 </div>
@@ -247,7 +247,7 @@
 
                 <!-- CV Upload -->
                 <div class="mb-3">
-                    <label asp-for="CV" class="form-label"></label>
+                    <label asp-for="CV" class="form-label">Upload CV</label>
                     <div class="custom-file-upload">
                         <input asp-for="CV" class="form-control" type="text" readonly placeholder="Upload CV">
                         <label class="btn btn-primary">
@@ -261,7 +261,7 @@
 
                 <!-- Cover Letter Upload -->
                 <div class="mb-3">
-                    <label asp-for="CoverLetter" class="form-label"></label>
+                    <label asp-for="CoverLetter" class="form-label">Upload Cover Letter</label>
                     <div class="custom-file-upload">
                         <input asp-for="CoverLetter" class="form-control" type="text" readonly placeholder="Upload Cover Letter">
                         <label class="btn btn-primary">
@@ -275,7 +275,7 @@
 
                 <!-- Passport or ID Upload -->
                 <div class="mb-3">
-                    <label asp-for="PassportOrID" class="form-label"></label>
+                    <label asp-for="PassportOrID" class="form-label">Upload Passport or ID</label>
                     <div class="custom-file-upload">
                         <input asp-for="PassportOrID" class="form-control" type="text" readonly placeholder="Upload Passport or ID">
                         <label class="btn btn-primary">
@@ -289,7 +289,7 @@
 
                 <!-- Degree Certificates Upload -->
                 <div class="mb-3">
-                    <label asp-for="DegreeCertificates" class="form-label"></label>
+                    <label asp-for="DegreeCertificates" class="form-label">Upload Degree Certificates</label>
                     <div class="custom-file-upload">
                         <input asp-for="DegreeCertificates" class="form-control" type="text" readonly placeholder="Upload Degree Certificates">
                         <label class="btn btn-primary">
@@ -303,7 +303,7 @@
 
                 <!-- Additional Files Upload -->
                 <div class="mb-3">
-                    <label asp-for="AdditionalFiles" class="form-label"></label>
+                    <label asp-for="AdditionalFiles" class="form-label">Upload Additional Files</label>
                     <div class="custom-file-upload">
                         <input asp-for="AdditionalFiles" class="form-control" type="text" readonly placeholder="Upload Additional Files">
                         <label class="btn btn-primary">
@@ -322,21 +322,24 @@
             <div class="tab-pane fade" id="step5" role="tabpanel" aria-labelledby="step5-tab">
                 <h3>Additional Information</h3>
                 <div class="mb-3">
-                    <label asp-for="HowDidYouHearAboutThisPosition" class="form-label"></label>
+                    <label asp-for="HowDidYouHearAboutThisPosition" class="form-label">How Did You Hear About This Position?</label>
                     <select asp-for="HowDidYouHearAboutThisPosition" class="form-control">
-                        <option value="">Select an item</option>
-                        <!-- Add other options -->
+                        <option value="">Select</option>
+                        <option>Linkedin</option>
+                        <option>Social Media</option>
+                        <option>Indeed</option>
+                        <option>Web Sites</option>
                     </select>
                     <span asp-validation-for="HowDidYouHearAboutThisPosition" class="text-danger"></span>
                 </div>
                 <div class="form-check mb-3">
                     <input asp-for="AppliedToOtherPositions" class="form-check-input" type="checkbox" />
-                    <label asp-for="AppliedToOtherPositions" class="form-check-label"></label>
+                    <label asp-for="AppliedToOtherPositions" class="form-check-label">Applied to Other Positions</label>
                     <span asp-validation-for="AppliedToOtherPositions" class="text-danger"></span>
                 </div>
                 <div class="form-check mb-3">
                     <input asp-for="ConsiderForOtherPositions" class="form-check-input" type="checkbox" />
-                    <label asp-for="ConsiderForOtherPositions" class="form-check-label"></label>
+                    <label asp-for="ConsiderForOtherPositions" class="form-check-label">Consider for Other Positions</label>
                     <span asp-validation-for="ConsiderForOtherPositions" class="text-danger"></span>
                 </div>
                 <div class="form-check mb-3">
@@ -345,7 +348,7 @@
                     <span asp-validation-for="ConfirmAccuracy" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="Captcha" class="form-label"></label>
+                    <label asp-for="Captcha" class="form-label">Captcha</label>
                     <input asp-for="Captcha" class="form-control" />
                     <span asp-validation-for="Captcha" class="text-danger"></span>
                 </div>
