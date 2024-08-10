@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+Areas/Admin/
+Data/Data - Shortcut.lnk
+wwwroot/css/Admin.css
