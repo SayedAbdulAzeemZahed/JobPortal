@@ -1,6 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using Microsoft.EntityFrameworkCore;
 
 namespace JobPortal.Models
 {
@@ -13,17 +13,18 @@ namespace JobPortal.Models
         public string? FirstName { get; set; }
         public string? Surname { get; set; }
         public DateTime DateOfBirth { get; set; }
-        public string? Gender { get; set; }
+        public int GenderId { get; set; }
+        public Gender? Gender { get; set; }
         public string? PhoneNumber { get; set; }
         public string? EmailAddress { get; set; }
-        public string? ReTypeEmailAddress { get; set; }
 
         // Address
         public Address? CurrentAddress { get; set; }
 
         // Employment
-        public string? Nationality { get; set; }
-        public bool CurrentlyEmployed { get; set; }
+        public int NationalityId { get; set; }
+        public Country? Nationality { get; set; }
+        public bool? CurrentlyEmployed { get; set; }
         public string? StudyStation { get; set; }
         public bool CurrentlyIntern { get; set; }
         public string? InternDutyStation { get; set; }
@@ -38,8 +39,11 @@ namespace JobPortal.Models
         // Work Experience and Education
         public string? YearsOfExperience { get; set; }
         public string? SpecificExperience { get; set; }
-        public string? HighestDegree { get; set; }
-        public string? Languages { get; set; }
+        public int HighestDegreeId { get; set; }
+        public Degree? HighestDegree { get; set; }
+
+        // Languages - Many-to-Many Relationship
+        public List<ApplicationLanguage> ApplicationLanguages { get; set; } = new List<ApplicationLanguage>();
 
         // File Uploads
         public string? CVPath { get; set; }
@@ -56,18 +60,23 @@ namespace JobPortal.Models
         public string? Captcha { get; set; }
     }
 
-    [Owned]
+
     public class Address
     {
-        [Required]
         public string? Street { get; set; }
-        [Required]
         public string? HouseNumber { get; set; }
-        [Required]
-        public string? TownOrCity { get; set; }
-        [Required]
-        public string? Country { get; set; }
-        [Required]
+        public string?  TownOrCity { get; set; }
+        public int CountryId { get; set; }
+        public Country? Country { get; set; }
         public string? PostalCode { get; set; }
+    }
+
+    public class ApplicationLanguage
+    {
+        public int ApplicationId { get; set; }
+        public Application? Application { get; set; }
+
+        public int LanguageId { get; set; }
+        public Language? Language { get; set; }
     }
 }

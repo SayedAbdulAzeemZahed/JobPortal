@@ -51,7 +51,7 @@ namespace JobPortal.Migrations
                     b.Property<string>("CoverLetterPath")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool>("CurrentlyEmployed")
+                    b.Property<bool?>("CurrentlyEmployed")
                         .HasColumnType("bit");
 
                     b.Property<bool>("CurrentlyIntern")
@@ -75,11 +75,11 @@ namespace JobPortal.Migrations
                     b.Property<string>("FirstName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Gender")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("GenderId")
+                        .HasColumnType("int");
 
-                    b.Property<string>("HighestDegree")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("HighestDegreeId")
+                        .HasColumnType("int");
 
                     b.Property<string>("HowDidYouHearAboutThisPosition")
                         .HasColumnType("nvarchar(max)");
@@ -90,11 +90,8 @@ namespace JobPortal.Migrations
                     b.Property<string>("JobTitle")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Languages")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Nationality")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("NationalityId")
+                        .HasColumnType("int");
 
                     b.Property<string>("NoticePeriod")
                         .HasColumnType("nvarchar(max)");
@@ -107,9 +104,6 @@ namespace JobPortal.Migrations
 
                     b.Property<bool>("PreviouslyEmployed")
                         .HasColumnType("bit");
-
-                    b.Property<string>("ReTypeEmailAddress")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("RelationshipWithRelative")
                         .HasColumnType("nvarchar(max)");
@@ -134,7 +128,1087 @@ namespace JobPortal.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("GenderId");
+
+                    b.HasIndex("HighestDegreeId");
+
+                    b.HasIndex("NationalityId");
+
                     b.ToTable("Applications");
+                });
+
+            modelBuilder.Entity("JobPortal.Models.ApplicationLanguage", b =>
+                {
+                    b.Property<int>("ApplicationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LanguageId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ApplicationId", "LanguageId");
+
+                    b.HasIndex("LanguageId");
+
+                    b.ToTable("ApplicationLanguage");
+                });
+
+            modelBuilder.Entity("JobPortal.Models.Country", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Countries");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Afghanistan"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Albania"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Algeria"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Andorra"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Angola"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Antigua and Barbuda"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Argentina"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Armenia"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Australia"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Austria"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Name = "Azerbaijan"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Name = "Bahamas"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Name = "Bahrain"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Name = "Bangladesh"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Name = "Barbados"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Name = "Belarus"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Name = "Belgium"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Name = "Belize"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Name = "Benin"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Name = "Bhutan"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Name = "Bolivia"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Name = "Bosnia and Herzegovina"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Name = "Botswana"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Name = "Brazil"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Name = "Brunei"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Name = "Bulgaria"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Name = "Burkina Faso"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Name = "Burundi"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Name = "Cabo Verde"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Name = "Cambodia"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Name = "Cameroon"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Name = "Canada"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Name = "Central African Republic"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Name = "Chad"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Name = "Chile"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Name = "China"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Name = "Colombia"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Name = "Comoros"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Name = "Congo (Congo-Brazzaville)"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Name = "Costa Rica"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Name = "Croatia"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Name = "Cuba"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Name = "Cyprus"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Name = "Czechia (Czech Republic)"
+                        },
+                        new
+                        {
+                            Id = 45,
+                            Name = "Democratic Republic of the Congo"
+                        },
+                        new
+                        {
+                            Id = 46,
+                            Name = "Denmark"
+                        },
+                        new
+                        {
+                            Id = 47,
+                            Name = "Djibouti"
+                        },
+                        new
+                        {
+                            Id = 48,
+                            Name = "Dominica"
+                        },
+                        new
+                        {
+                            Id = 49,
+                            Name = "Dominican Republic"
+                        },
+                        new
+                        {
+                            Id = 50,
+                            Name = "Ecuador"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            Name = "Egypt"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            Name = "El Salvador"
+                        },
+                        new
+                        {
+                            Id = 53,
+                            Name = "Equatorial Guinea"
+                        },
+                        new
+                        {
+                            Id = 54,
+                            Name = "Eritrea"
+                        },
+                        new
+                        {
+                            Id = 55,
+                            Name = "Estonia"
+                        },
+                        new
+                        {
+                            Id = 56,
+                            Name = "Eswatini (fmr. 'Swaziland')"
+                        },
+                        new
+                        {
+                            Id = 57,
+                            Name = "Ethiopia"
+                        },
+                        new
+                        {
+                            Id = 58,
+                            Name = "Fiji"
+                        },
+                        new
+                        {
+                            Id = 59,
+                            Name = "Finland"
+                        },
+                        new
+                        {
+                            Id = 60,
+                            Name = "France"
+                        },
+                        new
+                        {
+                            Id = 61,
+                            Name = "Gabon"
+                        },
+                        new
+                        {
+                            Id = 62,
+                            Name = "Gambia"
+                        },
+                        new
+                        {
+                            Id = 63,
+                            Name = "Georgia"
+                        },
+                        new
+                        {
+                            Id = 64,
+                            Name = "Germany"
+                        },
+                        new
+                        {
+                            Id = 65,
+                            Name = "Ghana"
+                        },
+                        new
+                        {
+                            Id = 66,
+                            Name = "Greece"
+                        },
+                        new
+                        {
+                            Id = 67,
+                            Name = "Grenada"
+                        },
+                        new
+                        {
+                            Id = 68,
+                            Name = "Guatemala"
+                        },
+                        new
+                        {
+                            Id = 69,
+                            Name = "Guinea"
+                        },
+                        new
+                        {
+                            Id = 70,
+                            Name = "Guinea-Bissau"
+                        },
+                        new
+                        {
+                            Id = 71,
+                            Name = "Guyana"
+                        },
+                        new
+                        {
+                            Id = 72,
+                            Name = "Haiti"
+                        },
+                        new
+                        {
+                            Id = 73,
+                            Name = "Honduras"
+                        },
+                        new
+                        {
+                            Id = 74,
+                            Name = "Hungary"
+                        },
+                        new
+                        {
+                            Id = 75,
+                            Name = "Iceland"
+                        },
+                        new
+                        {
+                            Id = 76,
+                            Name = "India"
+                        },
+                        new
+                        {
+                            Id = 77,
+                            Name = "Indonesia"
+                        },
+                        new
+                        {
+                            Id = 78,
+                            Name = "Iran"
+                        },
+                        new
+                        {
+                            Id = 79,
+                            Name = "Iraq"
+                        },
+                        new
+                        {
+                            Id = 80,
+                            Name = "Ireland"
+                        },
+                        new
+                        {
+                            Id = 81,
+                            Name = "Israel"
+                        },
+                        new
+                        {
+                            Id = 82,
+                            Name = "Italy"
+                        },
+                        new
+                        {
+                            Id = 83,
+                            Name = "Jamaica"
+                        },
+                        new
+                        {
+                            Id = 84,
+                            Name = "Japan"
+                        },
+                        new
+                        {
+                            Id = 85,
+                            Name = "Jordan"
+                        },
+                        new
+                        {
+                            Id = 86,
+                            Name = "Kazakhstan"
+                        },
+                        new
+                        {
+                            Id = 87,
+                            Name = "Kenya"
+                        },
+                        new
+                        {
+                            Id = 88,
+                            Name = "Kiribati"
+                        },
+                        new
+                        {
+                            Id = 89,
+                            Name = "Kuwait"
+                        },
+                        new
+                        {
+                            Id = 90,
+                            Name = "Kyrgyzstan"
+                        },
+                        new
+                        {
+                            Id = 91,
+                            Name = "Laos"
+                        },
+                        new
+                        {
+                            Id = 92,
+                            Name = "Latvia"
+                        },
+                        new
+                        {
+                            Id = 93,
+                            Name = "Lebanon"
+                        },
+                        new
+                        {
+                            Id = 94,
+                            Name = "Lesotho"
+                        },
+                        new
+                        {
+                            Id = 95,
+                            Name = "Liberia"
+                        },
+                        new
+                        {
+                            Id = 96,
+                            Name = "Libya"
+                        },
+                        new
+                        {
+                            Id = 97,
+                            Name = "Liechtenstein"
+                        },
+                        new
+                        {
+                            Id = 98,
+                            Name = "Lithuania"
+                        },
+                        new
+                        {
+                            Id = 99,
+                            Name = "Luxembourg"
+                        },
+                        new
+                        {
+                            Id = 100,
+                            Name = "Madagascar"
+                        },
+                        new
+                        {
+                            Id = 101,
+                            Name = "Malawi"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            Name = "Malaysia"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            Name = "Maldives"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            Name = "Mali"
+                        },
+                        new
+                        {
+                            Id = 105,
+                            Name = "Malta"
+                        },
+                        new
+                        {
+                            Id = 106,
+                            Name = "Marshall Islands"
+                        },
+                        new
+                        {
+                            Id = 107,
+                            Name = "Mauritania"
+                        },
+                        new
+                        {
+                            Id = 108,
+                            Name = "Mauritius"
+                        },
+                        new
+                        {
+                            Id = 109,
+                            Name = "Mexico"
+                        },
+                        new
+                        {
+                            Id = 110,
+                            Name = "Micronesia"
+                        },
+                        new
+                        {
+                            Id = 111,
+                            Name = "Moldova"
+                        },
+                        new
+                        {
+                            Id = 112,
+                            Name = "Monaco"
+                        },
+                        new
+                        {
+                            Id = 113,
+                            Name = "Mongolia"
+                        },
+                        new
+                        {
+                            Id = 114,
+                            Name = "Montenegro"
+                        },
+                        new
+                        {
+                            Id = 115,
+                            Name = "Morocco"
+                        },
+                        new
+                        {
+                            Id = 116,
+                            Name = "Mozambique"
+                        },
+                        new
+                        {
+                            Id = 117,
+                            Name = "Myanmar (formerly Burma)"
+                        },
+                        new
+                        {
+                            Id = 118,
+                            Name = "Namibia"
+                        },
+                        new
+                        {
+                            Id = 119,
+                            Name = "Nauru"
+                        },
+                        new
+                        {
+                            Id = 120,
+                            Name = "Nepal"
+                        },
+                        new
+                        {
+                            Id = 121,
+                            Name = "Netherlands"
+                        },
+                        new
+                        {
+                            Id = 122,
+                            Name = "New Zealand"
+                        },
+                        new
+                        {
+                            Id = 123,
+                            Name = "Nicaragua"
+                        },
+                        new
+                        {
+                            Id = 124,
+                            Name = "Niger"
+                        },
+                        new
+                        {
+                            Id = 125,
+                            Name = "Nigeria"
+                        },
+                        new
+                        {
+                            Id = 126,
+                            Name = "North Korea"
+                        },
+                        new
+                        {
+                            Id = 127,
+                            Name = "North Macedonia"
+                        },
+                        new
+                        {
+                            Id = 128,
+                            Name = "Norway"
+                        },
+                        new
+                        {
+                            Id = 129,
+                            Name = "Oman"
+                        },
+                        new
+                        {
+                            Id = 130,
+                            Name = "Pakistan"
+                        },
+                        new
+                        {
+                            Id = 131,
+                            Name = "Palau"
+                        },
+                        new
+                        {
+                            Id = 132,
+                            Name = "Palestine State"
+                        },
+                        new
+                        {
+                            Id = 133,
+                            Name = "Panama"
+                        },
+                        new
+                        {
+                            Id = 134,
+                            Name = "Papua New Guinea"
+                        },
+                        new
+                        {
+                            Id = 135,
+                            Name = "Paraguay"
+                        },
+                        new
+                        {
+                            Id = 136,
+                            Name = "Peru"
+                        },
+                        new
+                        {
+                            Id = 137,
+                            Name = "Philippines"
+                        },
+                        new
+                        {
+                            Id = 138,
+                            Name = "Poland"
+                        },
+                        new
+                        {
+                            Id = 139,
+                            Name = "Portugal"
+                        },
+                        new
+                        {
+                            Id = 140,
+                            Name = "Qatar"
+                        },
+                        new
+                        {
+                            Id = 141,
+                            Name = "Romania"
+                        },
+                        new
+                        {
+                            Id = 142,
+                            Name = "Russia"
+                        },
+                        new
+                        {
+                            Id = 143,
+                            Name = "Rwanda"
+                        },
+                        new
+                        {
+                            Id = 144,
+                            Name = "Saint Kitts and Nevis"
+                        },
+                        new
+                        {
+                            Id = 145,
+                            Name = "Saint Lucia"
+                        },
+                        new
+                        {
+                            Id = 146,
+                            Name = "Saint Vincent and the Grenadines"
+                        },
+                        new
+                        {
+                            Id = 147,
+                            Name = "Samoa"
+                        },
+                        new
+                        {
+                            Id = 148,
+                            Name = "San Marino"
+                        },
+                        new
+                        {
+                            Id = 149,
+                            Name = "Sao Tome and Principe"
+                        },
+                        new
+                        {
+                            Id = 150,
+                            Name = "Saudi Arabia"
+                        },
+                        new
+                        {
+                            Id = 151,
+                            Name = "Senegal"
+                        },
+                        new
+                        {
+                            Id = 152,
+                            Name = "Serbia"
+                        },
+                        new
+                        {
+                            Id = 153,
+                            Name = "Seychelles"
+                        },
+                        new
+                        {
+                            Id = 154,
+                            Name = "Sierra Leone"
+                        },
+                        new
+                        {
+                            Id = 155,
+                            Name = "Singapore"
+                        },
+                        new
+                        {
+                            Id = 156,
+                            Name = "Slovakia"
+                        },
+                        new
+                        {
+                            Id = 157,
+                            Name = "Slovenia"
+                        },
+                        new
+                        {
+                            Id = 158,
+                            Name = "Solomon Islands"
+                        },
+                        new
+                        {
+                            Id = 159,
+                            Name = "Somalia"
+                        },
+                        new
+                        {
+                            Id = 160,
+                            Name = "South Africa"
+                        },
+                        new
+                        {
+                            Id = 161,
+                            Name = "South Korea"
+                        },
+                        new
+                        {
+                            Id = 162,
+                            Name = "South Sudan"
+                        },
+                        new
+                        {
+                            Id = 163,
+                            Name = "Spain"
+                        },
+                        new
+                        {
+                            Id = 164,
+                            Name = "Sri Lanka"
+                        },
+                        new
+                        {
+                            Id = 165,
+                            Name = "Sudan"
+                        },
+                        new
+                        {
+                            Id = 166,
+                            Name = "Suriname"
+                        },
+                        new
+                        {
+                            Id = 167,
+                            Name = "Sweden"
+                        },
+                        new
+                        {
+                            Id = 168,
+                            Name = "Switzerland"
+                        },
+                        new
+                        {
+                            Id = 169,
+                            Name = "Syria"
+                        },
+                        new
+                        {
+                            Id = 170,
+                            Name = "Tajikistan"
+                        },
+                        new
+                        {
+                            Id = 171,
+                            Name = "Tanzania"
+                        },
+                        new
+                        {
+                            Id = 172,
+                            Name = "Thailand"
+                        },
+                        new
+                        {
+                            Id = 173,
+                            Name = "Timor-Leste"
+                        },
+                        new
+                        {
+                            Id = 174,
+                            Name = "Togo"
+                        },
+                        new
+                        {
+                            Id = 175,
+                            Name = "Tonga"
+                        },
+                        new
+                        {
+                            Id = 176,
+                            Name = "Trinidad and Tobago"
+                        },
+                        new
+                        {
+                            Id = 177,
+                            Name = "Tunisia"
+                        },
+                        new
+                        {
+                            Id = 178,
+                            Name = "Turkey"
+                        },
+                        new
+                        {
+                            Id = 179,
+                            Name = "Turkmenistan"
+                        },
+                        new
+                        {
+                            Id = 180,
+                            Name = "Tuvalu"
+                        },
+                        new
+                        {
+                            Id = 181,
+                            Name = "Uganda"
+                        },
+                        new
+                        {
+                            Id = 182,
+                            Name = "Ukraine"
+                        },
+                        new
+                        {
+                            Id = 183,
+                            Name = "United Arab Emirates"
+                        },
+                        new
+                        {
+                            Id = 184,
+                            Name = "United Kingdom"
+                        },
+                        new
+                        {
+                            Id = 185,
+                            Name = "United States of America"
+                        },
+                        new
+                        {
+                            Id = 186,
+                            Name = "Uruguay"
+                        },
+                        new
+                        {
+                            Id = 187,
+                            Name = "Uzbekistan"
+                        },
+                        new
+                        {
+                            Id = 188,
+                            Name = "Vanuatu"
+                        },
+                        new
+                        {
+                            Id = 189,
+                            Name = "Vatican City"
+                        },
+                        new
+                        {
+                            Id = 190,
+                            Name = "Venezuela"
+                        },
+                        new
+                        {
+                            Id = 191,
+                            Name = "Vietnam"
+                        },
+                        new
+                        {
+                            Id = 192,
+                            Name = "Yemen"
+                        },
+                        new
+                        {
+                            Id = 193,
+                            Name = "Zambia"
+                        },
+                        new
+                        {
+                            Id = 194,
+                            Name = "Zimbabwe"
+                        });
+                });
+
+            modelBuilder.Entity("JobPortal.Models.Degree", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Degrees");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "High School Diploma"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Bachelor's Degree"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Master's Degree"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Ph.D."
+                        });
+                });
+
+            modelBuilder.Entity("JobPortal.Models.Gender", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Genders");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Male"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Female"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Other"
+                        });
                 });
 
             modelBuilder.Entity("JobPortal.Models.Job", b =>
@@ -169,6 +1243,74 @@ namespace JobPortal.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Jobs");
+                });
+
+            modelBuilder.Entity("JobPortal.Models.Language", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Languages");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "English"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Spanish"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "French"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "German"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Chinese"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Japanese"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Hindi"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Arabic"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Portuguese"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Russian"
+                        });
                 });
 
             modelBuilder.Entity("JobPortal.Models.Message", b =>
@@ -410,40 +1552,88 @@ namespace JobPortal.Migrations
 
             modelBuilder.Entity("JobPortal.Models.Application", b =>
                 {
+                    b.HasOne("JobPortal.Models.Gender", "Gender")
+                        .WithMany()
+                        .HasForeignKey("GenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("JobPortal.Models.Degree", "HighestDegree")
+                        .WithMany()
+                        .HasForeignKey("HighestDegreeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("JobPortal.Models.Country", "Nationality")
+                        .WithMany()
+                        .HasForeignKey("NationalityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.OwnsOne("JobPortal.Models.Address", "CurrentAddress", b1 =>
                         {
                             b1.Property<int>("ApplicationId")
                                 .HasColumnType("int");
 
-                            b1.Property<string>("Country")
-                                .IsRequired()
-                                .HasColumnType("nvarchar(max)");
+                            b1.Property<int>("CountryId")
+                                .HasColumnType("int");
 
                             b1.Property<string>("HouseNumber")
-                                .IsRequired()
                                 .HasColumnType("nvarchar(max)");
 
                             b1.Property<string>("PostalCode")
-                                .IsRequired()
                                 .HasColumnType("nvarchar(max)");
 
                             b1.Property<string>("Street")
-                                .IsRequired()
                                 .HasColumnType("nvarchar(max)");
 
                             b1.Property<string>("TownOrCity")
-                                .IsRequired()
                                 .HasColumnType("nvarchar(max)");
 
                             b1.HasKey("ApplicationId");
+
+                            b1.HasIndex("CountryId");
 
                             b1.ToTable("Applications");
 
                             b1.WithOwner()
                                 .HasForeignKey("ApplicationId");
+
+                            b1.HasOne("JobPortal.Models.Country", "Country")
+                                .WithMany()
+                                .HasForeignKey("CountryId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b1.Navigation("Country");
                         });
 
                     b.Navigation("CurrentAddress");
+
+                    b.Navigation("Gender");
+
+                    b.Navigation("HighestDegree");
+
+                    b.Navigation("Nationality");
+                });
+
+            modelBuilder.Entity("JobPortal.Models.ApplicationLanguage", b =>
+                {
+                    b.HasOne("JobPortal.Models.Application", "Application")
+                        .WithMany("ApplicationLanguages")
+                        .HasForeignKey("ApplicationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("JobPortal.Models.Language", "Language")
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Application");
+
+                    b.Navigation("Language");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -495,6 +1685,11 @@ namespace JobPortal.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("JobPortal.Models.Application", b =>
+                {
+                    b.Navigation("ApplicationLanguages");
                 });
 #pragma warning restore 612, 618
         }

@@ -48,15 +48,25 @@
                     <span asp-validation-for="DateOfBirth" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="Gender" class="form-label">Gender</label>
-                    <select asp-for="Gender" class="form-control">
+                    <label asp-for="GenderId" class="form-label">Gender</label>
+                    <select asp-for="GenderId" class="form-control">
                         <option value="">Select Gender</option>
-                        <option value="Male">Male</option>
-                        <option value="Female">Female</option>
-                        <option value="Other">Other</option>
+                        @if ( Model.Genders?.Any() == true )
+                        {
+                            foreach ( var gender in Model.Genders )
+                            {
+                                <option value="@gender.Id">@gender.Name</option>
+                            }
+                        }
+                        else
+                        {
+                            <option value="">No Genders Available</option>
+                        }
+
                     </select>
-                    <span asp-validation-for="Gender" class="text-danger"></span>
+                    <span asp-validation-for="GenderId" class="text-danger"></span>
                 </div>
+
                 <div class="mb-3">
                     <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
                     <input asp-for="PhoneNumber" class="form-control" />
@@ -88,12 +98,22 @@
                     <span asp-validation-for="CurrentAddress.TownOrCity" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="CurrentAddress.Country" class="form-label">Country</label>
-                    <select asp-for="CurrentAddress.Country" class="form-control">
+                    <label asp-for="CurrentAddress.CountryId" class="form-label">Country</label>
+                    <select asp-for="CurrentAddress.CountryId" class="form-control">
                         <option value="">Select Country</option>
-                        <!-- Add other countries -->
+                        @if ( Model.Countries != null && Model.Countries.Any() )
+                        {
+                            @foreach ( var country in Model.Countries )
+                            {
+                                <option value="@country.Id">@country.Name</option>
+                            }
+                        }
+                        else
+                        {
+                            <option value="">No Country Available</option>
+                        }      
                     </select>
-                    <span asp-validation-for="CurrentAddress.Country" class="text-danger"></span>
+                    <span asp-validation-for="CurrentAddress.CountryId" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
                     <label asp-for="CurrentAddress.PostalCode" class="form-label">Postal Code</label>
@@ -103,7 +123,7 @@
 
                 <div>
                     <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next</button>
-                    <button type="button" class="btn btn-secondary" onclick="Index">Back</button>
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='@Url.Action("Index", "Vacancies")'">Back</button>
                 </div>
             </div>
 
@@ -111,12 +131,22 @@
             <div class="tab-pane fade" id="step2" role="tabpanel" aria-labelledby="step2-tab">
                 <h3>Employment</h3>
                 <div class="mb-3">
-                    <label asp-for="Nationality" class="form-label">Nationality</label>
-                    <select asp-for="Nationality" class="form-control">
+                    <label asp-for="NationalityId" class="form-label">Nationality</label>
+                    <select asp-for="NationalityId" class="form-control">
                         <option value="">Select Nationality</option>
-                        <!-- Add options for Nationality -->
+                        @if ( Model.Countries != null && Model.Countries.Any() )
+                        {
+                            @foreach ( var country in Model.Countries )
+                            {
+                                <option value="@country.Id">@country.Name</option>
+                            }
+                        }
+                        else
+                        {
+                            <option value="">No Country Available</option>
+                        }
                     </select>
-                    <span asp-validation-for="Nationality" class="text-danger"></span>
+                    <span asp-validation-for="NationalityId" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
                     <label asp-for="CurrentlyEmployed" class="form-label">Currently Employed</label>
@@ -222,21 +252,40 @@
                     <span asp-validation-for="SpecificExperience" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="HighestDegree" class="form-label">Highest Degree</label>
-                    <select asp-for="HighestDegree" class="form-control">
+                    <label asp-for="HighestDegreeId" class="form-label">Highest Degree</label>
+                    <select asp-for="HighestDegreeId" class="form-control">
                         <option value="">Select</option>
-                        <option>High School Diploma</option>
-                        <option>Bachelor's Degree</option>
-                        <option>Master's Degree</option>
-                        <option>Ph.D.</option>
+                        @if (Model.Degrees !=null && Model.Degrees.Any() )
+                        @foreach ( var degree in Model.Degrees )
+                        {
+                            <option value="@degree.Id">@degree.Name</option>
+                        }
+                        else
+                        {
+                            <option value="">No Degree Available</option>
+                        }
                     </select>
-                    <span asp-validation-for="HighestDegree" class="text-danger"></span>
+                    <span asp-validation-for="HighestDegreeId" class="text-danger"></span>
                 </div>
+
                 <div class="mb-3">
-                    <label asp-for="Languages" class="form-label">Languages</label>
-                    <input asp-for="Languages" class="form-control" />
-                    <span asp-validation-for="Languages" class="text-danger"></span>
+                    <label asp-for="LanguagesIds" class="form-label">Languages</label>
+                    <select asp-for="LanguagesIds" class="form-control" multiple>
+                        @if ( Model.Languages != null && Model.Languages.Any() )
+                        {
+                            foreach ( var language in Model.Languages )
+                            {
+                                <option value="@language.Id">@language.Name</option>
+                            }
+                        }
+                        else
+                        {
+                            <option value="">No Language Available</option>
+                        }
+                    </select>
+                    <span asp-validation-for="LanguagesIds" class="text-danger"></span>
                 </div>
+
                 <button type="button" class="btn btn-secondary" onclick="prevStep(2)">Previous</button>
                 <button type="button" class="btn btn-primary" onclick="nextStep(4)">Next</button>
             </div>
@@ -364,6 +413,7 @@
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
     <script>
+       
         // Attach event listeners to all file input elements
         document.querySelectorAll('input[type="file"]').forEach(function (input) {
             input.addEventListener('change', function () {
@@ -395,7 +445,4 @@
             tab.show();
         }
     </script>
-
-
-    @await Html.PartialAsync("_ValidationScriptsPartial")
 }
