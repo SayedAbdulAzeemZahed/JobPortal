@@ -65,6 +65,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Migrations\" />
     <Folder Include="Views\Jobs\" />
     <Folder Include="wwwroot\images\" />
   </ItemGroup>

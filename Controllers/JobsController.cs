@@ -83,7 +83,7 @@ namespace JobPortal.Controllers
             ViewData["BodyClass"] = "inner-page";
             if ( ModelState.IsValid )
             {
-                string filePath = null;
+                string filePath =null;
                 if ( job.JobDescriptionPDF != null )
                 {
                     var fileName = Path.GetFileName(job.JobDescriptionPDF.FileName);

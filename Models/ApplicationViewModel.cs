@@ -17,7 +17,9 @@ namespace JobPortal.Models
         [Required]
         public DateTime DateOfBirth { get; set; }
         [Required]
-        public string? Gender { get; set; }
+        public int GenderId { get; set; }
+        public IEnumerable<Gender> Genders { get; set; } = new List<Gender>();// List for Gender Dropdown
+
         [Required]
         public string? PhoneNumber { get; set; }
         [Required]
@@ -32,7 +34,8 @@ namespace JobPortal.Models
         public AddressViewModel CurrentAddress { get; set; } = new AddressViewModel();
 
         // Employment
-        public string? Nationality { get; set; }
+        public int NationalityId { get; set; }
+        public IEnumerable<Country>? Countries { get; set; } // List for Nationality and Country Dropdowns
         public bool CurrentlyEmployed { get; set; }
         public string? StudyStation { get; set; }
         public bool CurrentlyIntern { get; set; }
@@ -48,8 +51,10 @@ namespace JobPortal.Models
         // Work Experience and Education
         public string? YearsOfExperience { get; set; }
         public string? SpecificExperience { get; set; }
-        public string? HighestDegree { get; set; }
-        public string? Languages { get; set; }
+        public int HighestDegreeId { get; set; }
+        public IEnumerable<Degree>? Degrees { get; set; } // List for Degrees Dropdown
+        public List<int>? LanguagesIds { get; set; } // Selected Language IDs
+        public IEnumerable<Language>? Languages { get; set; } // List of available languages for the dropdown
 
         // File Uploads
         public IFormFile? CV { get; set; }
@@ -75,7 +80,8 @@ namespace JobPortal.Models
         [Required]
         public string? TownOrCity { get; set; }
         [Required]
-        public string? Country { get; set; }
+        public int CountryId { get; set; }
+        public IEnumerable<Country>? Countries { get; set; } // List for Country Dropdown
         [Required]
         public string? PostalCode { get; set; }
     }
