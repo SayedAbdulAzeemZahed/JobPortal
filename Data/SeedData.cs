@@ -28,7 +28,7 @@ public class SeedData
             Email = "King@King.com"
         };
 
-        string userPassword = "King.007";
+        string userPassword = "<SEED_USER_PASSWORD>"; // placeholder: replace with a value that satisfies Identity's password policy before seeding
         var user = await userManager.FindByEmailAsync("King@King.com");
 
         if (user == null)
